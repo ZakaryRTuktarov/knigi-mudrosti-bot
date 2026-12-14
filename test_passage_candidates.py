@@ -5,6 +5,7 @@ from scripts.build_passage_candidates import (
     make_candidate,
     pack_numbered_records,
     evenly_spaced,
+    append_quran_record,
     parse_gita_verse_records,
     strip_braced_notes,
     split_sentences,
@@ -14,6 +15,13 @@ from scripts.build_passage_candidates import (
 class CandidateGeneratorTests(unittest.TestCase):
     def test_clean_text_removes_markup_and_decodes_entities(self):
         self.assertEqual(clean_text("A &mdash; <i>Б</i>"), "A — Б")
+
+    def test_quran_continuation_line_merges_into_same_ayah(self):
+        records = []
+        append_quran_record(records, 1, "Открывающая", 7, "путём тех, которых Ты облагодетельствовал,")
+        append_quran_record(records, 1, "Открывающая", 7, "не тех, которые под гневом, ни тех, которые блуждают.")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["text"], "путём тех, которых Ты облагодетельствовал, не тех, которые под гневом, ни тех, которые блуждают.")
 
     def test_sura_reference_format_is_clear(self):
         records = [
