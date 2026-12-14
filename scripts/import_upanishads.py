@@ -16,8 +16,7 @@ ROOT = Path("data/fulltexts/upanishads")
 VOLUME_1 = "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_1"
 VOLUME_15 = "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_15"
 KAUSHITAKI_PDF = (
-    "https://upload.wikimedia.org/wikipedia/commons/b/b7/"
-    "Kaushitaki_Brahmana_Upanishad_%28IA_dli.bengal.10689.10032%29.pdf"
+    "https://archive.org/download/dli.granth.93687/93687.pdf"
 )
 
 
