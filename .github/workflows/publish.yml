@@ -1,44 +1,29 @@
 name: Daily sacred-text publications
 
-on:
-  schedule:
-    - cron: "0 6 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 9 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 12 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 14 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 16 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 18 * * *"
-      timezone: "Europe/Moscow"
-    - cron: "0 20 * * *"
-      timezone: "Europe/Moscow"
-  workflow_dispatch:
-    inputs:
-      book:
-        description: "Книга для ручной проверки"
-        required: true
-        type: choice
-        options:
-          - quran
-          - dhammapada
-          - bible
-          - bhagavad_gita
-          - tao_te_ching
-          - upanishads
-          - torah
-      action:
-        description: "Предпросмотр или настоящая публикация"
-        required: true
-        default: preview
-        type: choice
-        options:
-          - preview
-          - publish
-          - validate_access
+# Scheduling will be re-enabled after the six passage libraries pass review.
+# Until then, run this workflow manually for previews and explicit tests.
+workflow_dispatch:
+  inputs:
+    book:
+      description: "Книга для ручной проверки"
+      required: true
+      type: choice
+      options:
+        - quran
+        - dhammapada
+        - bible
+        - bhagavad_gita
+        - tao_te_ching
+        - torah
+    action:
+      description: "Предпросмотр или настоящая публикация"
+      required: true
+      default: preview
+      type: choice
+      options:
+        - preview
+        - publish
+        - validate_access
 
 permissions:
   contents: write
@@ -66,14 +51,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: "@koran_bible_tora"
-          SCHEDULE_CRON: ${{ github.event.schedule }}
           MANUAL_BOOK: ${{ inputs.book }}
           MANUAL_ACTION: ${{ inputs.action }}
-          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$EVENT_NAME" = "schedule" ]; then
-            python publisher.py --cron "$SCHEDULE_CRON"
-          elif [ "$MANUAL_ACTION" = "validate_access" ]; then
+          if [ "$MANUAL_ACTION" = "validate_access" ]; then
             python publisher.py --check-access
           elif [ "$MANUAL_ACTION" = "publish" ]; then
             python publisher.py --book "$MANUAL_BOOK"
@@ -82,7 +63,7 @@ jobs:
           fi
 
       - name: Save publication history
-        if: github.event_name == 'schedule' || inputs.action == 'publish'
+        if: inputs.action == 'publish'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
