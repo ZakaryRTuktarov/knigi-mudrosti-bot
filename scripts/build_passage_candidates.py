@@ -20,72 +20,34 @@ MIN_DRAFTS = 15
 MAX_CHARS = 650
 
 BIBLE_BOOK_TITLES = {
-    "01-genesis": "Бытие",
-    "02-exodus": "Исход",
-    "03-leviticus": "Левит",
-    "04-numbers": "Числа",
-    "05-deuteronomy": "Второзаконие",
-    "06-joshua": "Книга Иисуса Навина",
-    "07-judges": "Книга Судей",
-    "08-ruth": "Руфь",
-    "09-1samuel": "Первая книга Царств",
-    "10-2samuel": "Вторая книга Царств",
-    "11-1kings": "Третья книга Царств",
-    "12-2kings": "Четвёртая книга Царств",
-    "13-1chronicles": "Первая книга Паралипоменон",
-    "14-2chronicles": "Вторая книга Паралипоменон",
-    "16-ezra": "Ездра",
-    "17-nehemiah": "Неемия",
-    "21-esther": "Есфирь",
-    "22-job": "Иов",
-    "23-psalms": "Псалтирь",
-    "24-proverbs": "Притчи Соломона",
-    "25-ecclesiastes": "Екклесиаст",
-    "26-songofsolomon": "Песнь Песней",
-    "29-isaiah": "Исаия",
-    "30-jeremiah": "Иеремия",
-    "31-lamentations": "Плач Иеремии",
-    "34-ezekiel": "Иезекииль",
-    "35-daniel": "Даниил",
-    "36-hosea": "Осия",
-    "37-joel": "Иоиль",
-    "38-amos": "Амос",
-    "39-obadiah": "Авдий",
-    "40-jonah": "Иона",
-    "41-micah": "Михей",
-    "42-nahum": "Наум",
-    "43-habakkuk": "Аввакум",
-    "44-zephaniah": "Софония",
-    "45-haggai": "Аггей",
-    "46-zechariah": "Захария",
-    "47-malachi": "Малахия",
-    "52-matthew": "От Матфея",
-    "53-mark": "От Марка",
-    "54-luke": "От Луки",
-    "55-john": "От Иоанна",
-    "56-acts": "Деяния Апостолов",
-    "57-james": "Послание Иакова",
-    "58-1peter": "Первое послание Петра",
-    "59-2peter": "Второе послание Петра",
-    "60-1john": "Первое послание Иоанна",
-    "61-2john": "Второе послание Иоанна",
-    "62-3john": "Третье послание Иоанна",
-    "63-jude": "Послание Иуды",
-    "64-romans": "Послание к Римлянам",
+    "01-genesis": "Бытие", "02-exodus": "Исход", "03-leviticus": "Левит",
+    "04-numbers": "Числа", "05-deuteronomy": "Второзаконие",
+    "06-joshua": "Книга Иисуса Навина", "07-judges": "Книга Судей", "08-ruth": "Руфь",
+    "09-1samuel": "Первая книга Царств", "10-2samuel": "Вторая книга Царств",
+    "11-1kings": "Третья книга Царств", "12-2kings": "Четвёртая книга Царств",
+    "13-1chronicles": "Первая книга Паралипоменон", "14-2chronicles": "Вторая книга Паралипоменон",
+    "16-ezra": "Ездра", "17-nehemiah": "Неемия", "21-esther": "Есфирь", "22-job": "Иов",
+    "23-psalms": "Псалтирь", "24-proverbs": "Притчи Соломона", "25-ecclesiastes": "Екклесиаст",
+    "26-songofsolomon": "Песнь Песней", "29-isaiah": "Исаия", "30-jeremiah": "Иеремия",
+    "31-lamentations": "Плач Иеремии", "34-ezekiel": "Иезекииль", "35-daniel": "Даниил",
+    "36-hosea": "Осия", "37-joel": "Иоиль", "38-amos": "Амос", "39-obadiah": "Авдий",
+    "40-jonah": "Иона", "41-micah": "Михей", "42-nahum": "Наум", "43-habakkuk": "Аввакум",
+    "44-zephaniah": "Софония", "45-haggai": "Аггей", "46-zechariah": "Захария",
+    "47-malachi": "Малахия", "52-matthew": "От Матфея", "53-mark": "От Марка",
+    "54-luke": "От Луки", "55-john": "От Иоанна", "56-acts": "Деяния Апостолов",
+    "57-james": "Послание Иакова", "58-1peter": "Первое послание Петра",
+    "59-2peter": "Второе послание Петра", "60-1john": "Первое послание Иоанна",
+    "61-2john": "Второе послание Иоанна", "62-3john": "Третье послание Иоанна",
+    "63-jude": "Послание Иуды", "64-romans": "Послание к Римлянам",
     "65-1corinthians": "Первое послание к Коринфянам",
     "66-2corinthians": "Второе послание к Коринфянам",
-    "67-galatians": "Послание к Галатам",
-    "68-ephesians": "Послание к Ефесянам",
-    "69-philippians": "Послание к Филиппийцам",
-    "70-colossians": "Послание к Колоссянам",
+    "67-galatians": "Послание к Галатам", "68-ephesians": "Послание к Ефесянам",
+    "69-philippians": "Послание к Филиппийцам", "70-colossians": "Послание к Колоссянам",
     "71-1thessalonians": "Первое послание к Фессалоникийцам",
     "72-2thessalonians": "Второе послание к Фессалоникийцам",
-    "73-1timothy": "Первое послание к Тимофею",
-    "74-2timothy": "Второе послание к Тимофею",
-    "75-titus": "Послание к Титу",
-    "76-philemon": "Послание к Филимону",
-    "77-hebrews": "Послание к Евреям",
-    "78-revelation": "Откровение Иоанна Богослова",
+    "73-1timothy": "Первое послание к Тимофею", "74-2timothy": "Второе послание к Тимофею",
+    "75-titus": "Послание к Титу", "76-philemon": "Послание к Филимону",
+    "77-hebrews": "Послание к Евреям", "78-revelation": "Откровение Иоанна Богослова",
 }
 
 
@@ -131,16 +93,20 @@ def pack_numbered_records(records: list[dict], max_chars: int = MAX_CHARS) -> li
         texts = [str(item["text"]).strip() for item in group if str(item["text"]).strip()]
         combined = " ".join(texts)
         if len(combined) >= 55:
-            first = group[0]
-            last = group[-1]
-            if first["chapter"] == last["chapter"]:
-                if first["number"] == last["number"]:
-                    ref = f"{first['chapter_label']} {first['chapter']}:{first['number']}"
-                else:
-                    ref = f"{first['chapter_label']} {first['chapter']}:{first['number']}–{last['number']}"
+            first, last = group[0], group[-1]
+            start_num, end_num = first["number"], last["number"]
+            number_range = str(start_num) if start_num == end_num else f"{start_num}–{end_num}"
+            mode = first.get("reference_mode", "chapter")
+            label = first["chapter_label"]
+            if mode == "sura":
+                reference = f"{label}, аяты {number_range}"
+            elif mode == "stanza":
+                reference = f"{label}, строфы {number_range}"
+            elif mode == "gita":
+                reference = f"{label}, стихи {number_range}"
             else:
-                ref = f"{first['chapter_label']} {first['chapter']}:{first['number']}"
-            output.append((ref, combined))
+                reference = f"{label} {first['chapter']}:{number_range}"
+            output.append((reference, combined))
         group = []
 
     for item in records:
@@ -172,7 +138,6 @@ def parse_quran() -> list[dict]:
         verse = re.match(r"^(?:(\d+)\((\d+)\)|\((\d+)\)|(\d+))\.\s*(.+)$", line)
         if verse and current_sura is not None:
             number = next(int(x) for x in verse.groups()[:4] if x is not None)
-            # When the source supplies a parenthetical verse number, prefer it.
             if verse.group(2):
                 number = int(verse.group(2))
             elif verse.group(3):
@@ -181,7 +146,8 @@ def parse_quran() -> list[dict]:
             if text:
                 records.append({
                     "chapter": current_sura,
-                    "chapter_label": f"Сура {current_sura} «{current_name}», аят",
+                    "chapter_label": f"Сура {current_sura} «{current_name}»",
+                    "reference_mode": "sura",
                     "number": number,
                     "text": text,
                 })
@@ -228,7 +194,8 @@ def parse_dhammapada() -> list[dict]:
             if text:
                 records.append({
                     "chapter": chapter,
-                    "chapter_label": f"Глава {chapter} «{chapter_title}», строфы",
+                    "chapter_label": f"Глава {chapter} «{chapter_title}»",
+                    "reference_mode": "stanza",
                     "number": number,
                     "text": text,
                 })
@@ -269,7 +236,6 @@ def parse_bible_files(filenames: list[str], book_id: str, prefix: str) -> list[d
                     "text": text,
                 })
         grouped = pack_numbered_records(records, 600)
-        # Avoid over-representing the opening chapters of any one biblical book.
         for n, (reference, passage_text) in enumerate(grouped[:4], 1):
             output.append(make_candidate(
                 book_id, f"{prefix}-{stem}-{n:02d}", reference, passage_text,
@@ -285,8 +251,7 @@ def parse_bible_and_torah() -> tuple[list[dict], list[dict]]:
     manifest = json.loads((bible_dir / "manifest.json").read_text(encoding="utf-8"))
     filenames = manifest.get("books", [])
     bible = parse_bible_files(filenames, "bible", "bible-draft")
-    torah_files = filenames[:5]
-    torah = parse_bible_files(torah_files, "torah", "torah-draft")
+    torah = parse_bible_files(filenames[:5], "torah", "torah-draft")
     return bible, torah
 
 
@@ -309,14 +274,15 @@ def parse_gita() -> list[dict]:
                 continue
             records.append({
                 "chapter": chapter,
-                "chapter_label": "Глава",
+                "chapter_label": f"Глава {chapter}",
+                "reference_mode": "gita",
                 "number": int(match.group(2)),
                 "text": segment,
             })
         for n, (reference, passage_text) in enumerate(pack_numbered_records(records, 600), 1):
             candidates.append(make_candidate(
                 "bhagavad_gita", f"gita-draft-{chapter:02d}-{n:02d}",
-                f"Глава {chapter}, {reference}", passage_text,
+                reference, passage_text,
                 "А. А. Петров, перевод с английского перевода Ч. Уилкинса",
                 "https://www.mygita.ru/book/24",
                 "ЧЕРНОВИК: исторический перевод; проверить точность выделения русского текста, примечания и библиографию.",
@@ -366,7 +332,7 @@ def parse_tao() -> list[dict]:
 
 def build_candidates() -> dict[str, list[dict]]:
     bible, torah = parse_bible_and_torah()
-    result = {
+    return {
         "quran": parse_quran(),
         "dhammapada": parse_dhammapada(),
         "bible": bible,
@@ -374,7 +340,6 @@ def build_candidates() -> dict[str, list[dict]]:
         "tao_te_ching": parse_tao(),
         "torah": torah,
     }
-    return result
 
 
 def main() -> int:
