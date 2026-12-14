@@ -8,7 +8,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "compassion"
+      ]
     },
     {
       "id": "dhammapada-draft-010",
@@ -17,7 +20,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "wisdom"
+      ]
     },
     {
       "id": "dhammapada-draft-019",
@@ -26,7 +32,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "wisdom",
+        "impermanence"
+      ]
     },
     {
       "id": "dhammapada-draft-027",
@@ -35,7 +45,12 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "wisdom",
+        "non_attachment",
+        "peace"
+      ]
     },
     {
       "id": "dhammapada-draft-036",
@@ -44,7 +59,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "truth"
+      ]
     },
     {
       "id": "dhammapada-draft-045",
@@ -53,7 +71,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "impermanence"
+      ]
     },
     {
       "id": "dhammapada-draft-054",
@@ -62,7 +83,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "compassion",
+        "patience"
+      ]
     },
     {
       "id": "dhammapada-draft-063",
@@ -71,7 +96,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "non_attachment",
+        "peace"
+      ]
     },
     {
       "id": "dhammapada-draft-071",
@@ -80,7 +109,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "truth",
+        "patience"
+      ]
     },
     {
       "id": "dhammapada-draft-080",
@@ -89,7 +122,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "wisdom"
+      ]
     },
     {
       "id": "dhammapada-draft-089",
@@ -98,7 +134,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "peace",
+        "non_attachment"
+      ]
     },
     {
       "id": "dhammapada-draft-098",
@@ -107,7 +147,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "non_attachment",
+        "impermanence"
+      ]
     },
     {
       "id": "dhammapada-draft-106",
@@ -116,7 +160,10 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "patience"
+      ]
     },
     {
       "id": "dhammapada-draft-115",
@@ -125,7 +172,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "compassion",
+        "truth"
+      ]
     },
     {
       "id": "dhammapada-draft-124",
@@ -134,7 +185,11 @@
       "translation": "Бхиккху Суджато — перевод с пали на английский; русский перевод — Буддийский культурный центр (Армения), 2026",
       "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
       "rights_note": "Русский текст источника прямо обозначен как CC0 / «Свободно для распространения». 15 фрагментов сверены с локальной полной транскрипцией; границы строф и ссылки совпадают.",
-      "approved": true
+      "approved": true,
+      "themes": [
+        "wisdom",
+        "impermanence"
+      ]
     }
   ],
   "bible": [],
