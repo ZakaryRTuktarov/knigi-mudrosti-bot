@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Реестр семи книг и источников. Полные тексты Библии (66 книг), Торы (первые пять книг, отдельно для рубрики) и Корана Саблукова (114 сур) импортированы и сохранены в data/fulltexts. Остальные четыре корпуса ещё не импортированы. Публикацию не включать, пока все тексты не проверены и не подготовлено корректное извлечение цитат.",
+  "note": "Полные тексты: Библия (66 книг), Тора (первые пять книг отдельно), Коран Саблукова (114 сур) и Дхаммапада (26 глав, 423 стиха) загружены. Импорт Бхагавад-гиты и Дао дэ цзина выполняется. Упанишады: требуется источник, допускающий коммерческое использование; найденный современный русский перевод NC-SA не подходит.",
   "books": {
     "quran": {
       "title": "Коран",
@@ -37,27 +37,35 @@
     },
     "bhagavad_gita": {
       "title": "Бхагавад-гита",
-      "translation": "А. А. Каменская и И. В. Манциарли",
-      "edition": "Вестник теософии, 1914",
-      "source_url": "https://rusneb.ru/catalog/000199_000009_004464084/",
-      "alternate_full_text_url": "https://bhagavadgita.ru/bg_kamenskaya_manziarli.htm",
-      "rights_status": "historical_edition_candidate",
-      "rights_note": "Издание 1914 года найдено в НЭБ/РГБ. Проверить статус прав на перевод и редакционные элементы по применимому праву до публичной коммерческой раздачи."
+      "translation": "А. А. Петров, перевод с английского перевода Чарльза Уилкинса",
+      "edition": "Москва, Университетская типография Н. И. Новикова, 1788",
+      "source_url": "https://ru.wikisource.org/wiki/Багуат-Гета,_или_Беседы_Кришны_с_Аржуном_(Петров)/ДО",
+      "rights_status": "public_domain_historical_edition_candidate",
+      "rights_note": "Используется историческое издание 1788 года; проверка полноты и соответствия 18 глав ещё завершается. Не подменять его переводом Каменской и Манциарли 1914 года без проверки прав.",
+      "local_path": "data/fulltexts/bhagavad_gita/",
+      "import_status": "in_progress"
     },
     "dhammapada": {
       "title": "Дхаммапада",
-      "translation": "Русский перевод Ars Vajrae",
-      "edition": "2026",
-      "source_url": "https://arsvajrae.com/ru/sources/books/dhp/",
-      "rights_status": "CC_BY_4_0_claimed_by_source",
-      "rights_note": "Страница Ars Vajrae указывает CC BY 4.0 для переводов; нужна атрибуция со ссылкой на источник и лицензию."
+      "translation": "Русский перевод Буддийского культурного центра Армении (2026), по английскому переводу Бхиккху Суджато с пали (SuttaCentral, 2021)",
+      "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
+      "download_url": "https://buddhistcenterarmenia.com/dhammapada.php?lang=ru&dl=txt",
+      "rights_status": "CC0_claimed_by_source",
+      "rights_note": "Скачанный русский TXT сам содержит указание «Свободно для распространения (CC0)». Проверено: 26 глав и 423 стиха. Сохранить указание источника и переводчиков.",
+      "local_path": "data/fulltexts/dhammapada/",
+      "import_status": "complete",
+      "chapter_count": 26,
+      "verse_count": 423
     },
     "tao_te_ching": {
       "title": "Дао дэ цзин",
-      "translation": "Русский перевод Ars Vajrae",
-      "source_url": "https://arsvajrae.com/ru/sources/books/dao-de-jing/",
-      "rights_status": "CC_BY_4_0_claimed_by_source",
-      "rights_note": "Страница Ars Vajrae указывает CC BY 4.0 для переводов; нужна атрибуция со ссылкой на источник и лицензию."
+      "translation": "Архимандрит Даниил (Дмитрий Сивиллов), перевод 1828 года",
+      "edition": "Публикация 1915–1916; переводчик умер в 1877 году",
+      "source_url": "https://daodejing.ru/ru/translations/sivillov",
+      "rights_status": "public_domain_translation_candidate",
+      "rights_note": "Исторический перевод Сивиллова; импортируются все 81 глава с отдельными ссылками на страницы. Сохранить атрибуцию переводчика и цифровой транскрипции.",
+      "local_path": "data/fulltexts/tao_te_ching/",
+      "import_status": "in_progress"
     },
     "upanishads": {
       "title": "Упанишады",
