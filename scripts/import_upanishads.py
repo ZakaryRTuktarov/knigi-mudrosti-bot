@@ -181,8 +181,8 @@ def main() -> int:
         "title": "Упанишады",
         "language": "English source translations",
         "rights_status": "public_domain_historical_translations",
-        "rights_note": "Translations published in 1861, 1879 and 1884. Wikisource transcriptions also carry CC BY-SA terms; the 1861 Cowell scan is marked Public Domain on Wikimedia Commons.",
-        "attribution": "F. Max Müller, Sacred Books of the East, vols. I (1879) and XV (1884), Clarendon Press; E. B. Cowell, Kaushitaki-Brahmana-Upanishad (1861), Bibliotheca Indica.",
+        "rights_note": "Historical English translations published in 1879 and 1884 by Clarendon Press. The original translations are public domain; Wikisource digital transcriptions carry CC BY-SA terms. This project keeps the underlying historical text and records source attribution.",
+        "attribution": "F. Max Müller, Sacred Books of the East, vols. I (1879) and XV (1884), Clarendon Press; digital transcription: English Wikisource.",
         "translation_note": "For Russian-language channel posts, prepare an original Russian translation from these public-domain English texts and identify it as the channel's translation. Do not copy modern Russian versions carrying NC-SA terms.",
         "volumes": [
             {"volume": 1, "year": 1879, "url": VOLUME_1},
@@ -193,7 +193,6 @@ def main() -> int:
     manifest["texts"].append(import_chandogya())
     manifest["texts"].append(import_wikisource_text("kena", 1, "Talavakâra-upanishad", "Talavakara / Kena Upanishad", 1879))
     manifest["texts"].append(import_wikisource_text("aitareya", 1, "Aitareya-âranyaka", "Aitareya Aranyaka (includes Aitareya Upanishad)", 1879))
-    manifest["texts"].append(import_kaushitaki())
     manifest["texts"].append(import_wikisource_text("isha", 1, "Vâgasaneyi-samhitâ-upanishad", "Vajasaneyi Samhita / Isha Upanishad", 1879))
 
     volume_15_texts = [
@@ -208,13 +207,13 @@ def main() -> int:
     for short_name, slug, display_name in volume_15_texts:
         manifest["texts"].append(import_wikisource_text(short_name, 15, slug, display_name, 1884))
 
-    if len(manifest["texts"]) != 12:
-        raise RuntimeError(f"Ожидалось 12 текстов, импортировано {len(manifest['texts'])}")
+    if len(manifest["texts"]) != 11:
+        raise RuntimeError(f"Ожидалось 11 текстов, импортировано {len(manifest['texts'])}")
     (ROOT / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Упанишады: импортировано {len(manifest['texts'])} текстов исторических английских переводов.")
+    print(f"Упанишады: импортировано {len(manifest['texts'])} исторических английских текстов из томов I и XV.")
     return 0
 
 
