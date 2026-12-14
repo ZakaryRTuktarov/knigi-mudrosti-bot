@@ -1,6 +1,12 @@
 import unittest
 
-from scripts.build_passage_candidates import clean_text, make_candidate, pack_numbered_records
+from scripts.build_passage_candidates import (
+    clean_text,
+    make_candidate,
+    pack_numbered_records,
+    parse_gita_verse_records,
+    strip_braced_notes,
+)
 
 
 class CandidateGeneratorTests(unittest.TestCase):
@@ -29,6 +35,20 @@ class CandidateGeneratorTests(unittest.TestCase):
             "Перевод", "https://example.org", "Требуется проверка",
         )
         self.assertIs(candidate["approved"], False)
+
+    def test_gita_parser_keeps_last_verse_and_drops_notes(self):
+        text = (
+            "||1-1||\nЭто достаточно длинный русский текст первого стиха. "
+            "{Пояснительная заметка переводчика, которая не должна попасть в цитату.}\n"
+            "||1-2||\nЭто второй и последний стих главы с достаточным количеством русского текста."
+        )
+        records = parse_gita_verse_records(text, 1)
+        self.assertEqual([record["number"] for record in records], [1, 2])
+        self.assertNotIn("Пояснительная заметка", records[0]["text"])
+        self.assertIn("первого стиха", records[0]["text"])
+
+    def test_braced_note_removal_handles_nested_braces(self):
+        self.assertEqual(strip_braced_notes("Текст {сноска {внутри}} конец"), "Текст  конец")
 
 
 if __name__ == "__main__":
