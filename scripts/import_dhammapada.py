@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import socket
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +16,12 @@ OUT = Path("data/fulltexts/dhammapada")
 
 
 def get(url: str) -> bytes:
+    # GitHub-hosted runners sometimes attempt unavailable IPv6 routes first.
+    # Prefer IPv4 while retaining normal TLS certificate verification.
+    original_getaddrinfo = socket.getaddrinfo
+    def ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        return original_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+    socket.getaddrinfo = ipv4_getaddrinfo
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (compatible; SacredTextsLibrary/1.0)", "Accept": "*/*"},
