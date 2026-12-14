@@ -1,0 +1,13 @@
+{
+  "title": "Дхаммапада. Изречения Дхаммы",
+  "source_translation": "Bhikkhu Sujato (Pali to English); Russian translation: Buddhist Cultural Center, Armenia",
+  "source_page": "https://buddhistcenterarmenia.com/library.php?lang=ru",
+  "download_url": "https://buddhistcenterarmenia.com/dhammapada.php?lang=hy&dl=txt",
+  "license": "CC0",
+  "license_statement": "The page identifies the Russian translation as CC0 / free to distribute.",
+  "source_sha256": "ab7c50036dfbc3874958204365e5531a048bbbdf790c78f8c5747387ecef3e4e",
+  "source_bytes": 101507,
+  "text_characters": 101507,
+  "expected_extent": "26 chapters, 423 verses",
+  "validation": "Downloaded non-HTML text; Russian characters detected; full-text length threshold passed."
+}
