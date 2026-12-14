@@ -55,14 +55,10 @@ def main() -> int:
         raise RuntimeError(f"Wikisource raw export слишком короткий или неожиданный: {len(raw)} chars; {raw[:500]!r}")
 
     text = normalize_wikitext(raw)
-    marker = re.compile(r"(?im)^\s*(?:БЕС[ѢЕ]ДА|Бес[Ѣе]да)\s+(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII)\s*\.?\s*$")
+    roman_pattern = "XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I"
+    marker = re.compile(r"(?im)БЕС[ѢЕ]ДА\s+(" + roman_pattern + r")(?=\s|\.)")
     matches = list(marker.finditer(text))
     found = [m.group(1).upper() for m in matches]
-    if found != ROMAN:
-        # Some Wikisource headings may retain bold/formatting on the same line.
-        marker = re.compile(r"(?im)БЕС[ѢЕ]ДА\s+(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII)\s*\.?")
-        matches = list(marker.finditer(text))
-        found = [m.group(1).upper() for m in matches]
     if found != ROMAN:
         raise RuntimeError(f"Проверка полноты: ожидались 18 бесед I–XVIII строго по порядку; найдено {found}")
 
