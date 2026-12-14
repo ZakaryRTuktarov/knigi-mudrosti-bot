@@ -38,6 +38,7 @@ on:
         options:
           - preview
           - publish
+          - validate_access
 
 permissions:
   contents: write
@@ -72,6 +73,8 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
             python publisher.py --cron "$SCHEDULE_CRON"
+          elif [ "$MANUAL_ACTION" = "validate_access" ]; then
+            python publisher.py --check-access
           elif [ "$MANUAL_ACTION" = "publish" ]; then
             python publisher.py --book "$MANUAL_BOOK"
           else
