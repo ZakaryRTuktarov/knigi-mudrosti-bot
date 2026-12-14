@@ -27,7 +27,6 @@ SCHEDULE_CRONS = {
     "0 12 * * *": (12, "bible"),
     "0 14 * * *": (14, "bhagavad_gita"),
     "0 16 * * *": (16, "tao_te_ching"),
-    "0 18 * * *": (18, "upanishads"),
     "0 20 * * *": (20, "torah"),
 }
 
@@ -37,7 +36,6 @@ BOOKS = {
     "bible": {"name": "БИБЛИЯ", "tags": "#Библия #Христианство #СвященныеТексты"},
     "bhagavad_gita": {"name": "БХАГАВАД-ГИТА", "tags": "#БхагавадГита #Индуизм #Кришна"},
     "tao_te_ching": {"name": "ДАО ДЭ ЦЗИН", "tags": "#ДаоДэЦзин #Даосизм #ЛаоЦзы"},
-    "upanishads": {"name": "УПАНИШАДЫ", "tags": "#Упанишады #Веды #Индуизм"},
     "torah": {"name": "ТОРА", "tags": "#Тора #Иудаизм #Пятикнижие"},
 }
 
@@ -51,12 +49,20 @@ def read_json(path: Path, default):
         raise RuntimeError(f"Не удалось прочитать {path}: {exc}") from exc
 
 
-def validate_passages(data: dict, minimum_per_book: int = MIN_PASSAGES_PER_BOOK) -> None:
+def validate_passages(
+    data: dict,
+    minimum_per_book: int = MIN_PASSAGES_PER_BOOK,
+    book_ids: list[str] | None = None,
+) -> None:
     if not isinstance(data, dict):
         raise RuntimeError("Корневой объект passages.json должен быть JSON-объектом")
 
     errors: list[str] = []
-    for book_id in BOOKS:
+    checked_books = book_ids if book_ids is not None else list(BOOKS)
+    for book_id in checked_books:
+        if book_id not in BOOKS:
+            errors.append(f"Неизвестная книга в проверке: {book_id}")
+            continue
         entries = data.get(book_id, [])
         if not isinstance(entries, list):
             errors.append(f"{book_id}: ожидался список отрывков")
@@ -176,7 +182,8 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
         return 0
 
     passages = read_json(DATA_PATH, {})
-    validate_passages(passages)
+    # A preview or one publication must not depend on the readiness of other books.
+    validate_passages(passages, book_ids=[book_id])
     passage = choose_passage(book_id, passages, state)
     message = format_message(book_id, passage)
 
@@ -194,7 +201,6 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
     save_state(state)
     print(f"Опубликовано: {BOOKS[book_id]['name']} / {passage['reference']} / {slot_key}")
     return 0
-
 
 
 def check_telegram_access() -> int:
