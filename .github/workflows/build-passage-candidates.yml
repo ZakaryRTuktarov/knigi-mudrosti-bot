@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+ZakaryRTuktarov@users.noreply.github.com"
-          git add data/passage_candidates.json data/passage_review_batch.json
+          git add data/passage_candidates.json data/passage_review_batch.json docs/review-batch.md
           if ! git diff --cached --quiet; then
             git commit -m "Generate unapproved passage candidates"
             git pull --rebase origin main
