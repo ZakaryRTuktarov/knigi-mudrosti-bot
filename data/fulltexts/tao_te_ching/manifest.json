@@ -1,0 +1,663 @@
+{
+  "title": "Даодэцзин / Руководство к добродетели",
+  "translation": "Архимандрит Даниил (Дмитрий Сивиллов), перевод 1828 года",
+  "translator_lifespan": "1798–1877",
+  "publication_history": "Translation completed 1828; published 1915–1916",
+  "source": "https://daodejing.ru/ru/translations/sivillov",
+  "source_pages": [
+    "https://daodejing.ru/ru/chapters/01",
+    "https://daodejing.ru/ru/chapters/02",
+    "https://daodejing.ru/ru/chapters/03",
+    "https://daodejing.ru/ru/chapters/04",
+    "https://daodejing.ru/ru/chapters/05",
+    "https://daodejing.ru/ru/chapters/06",
+    "https://daodejing.ru/ru/chapters/07",
+    "https://daodejing.ru/ru/chapters/08",
+    "https://daodejing.ru/ru/chapters/09",
+    "https://daodejing.ru/ru/chapters/10",
+    "https://daodejing.ru/ru/chapters/11",
+    "https://daodejing.ru/ru/chapters/12",
+    "https://daodejing.ru/ru/chapters/13",
+    "https://daodejing.ru/ru/chapters/14",
+    "https://daodejing.ru/ru/chapters/15",
+    "https://daodejing.ru/ru/chapters/16",
+    "https://daodejing.ru/ru/chapters/17",
+    "https://daodejing.ru/ru/chapters/18",
+    "https://daodejing.ru/ru/chapters/19",
+    "https://daodejing.ru/ru/chapters/20",
+    "https://daodejing.ru/ru/chapters/21",
+    "https://daodejing.ru/ru/chapters/22",
+    "https://daodejing.ru/ru/chapters/23",
+    "https://daodejing.ru/ru/chapters/24",
+    "https://daodejing.ru/ru/chapters/25",
+    "https://daodejing.ru/ru/chapters/26",
+    "https://daodejing.ru/ru/chapters/27",
+    "https://daodejing.ru/ru/chapters/28",
+    "https://daodejing.ru/ru/chapters/29",
+    "https://daodejing.ru/ru/chapters/30",
+    "https://daodejing.ru/ru/chapters/31",
+    "https://daodejing.ru/ru/chapters/32",
+    "https://daodejing.ru/ru/chapters/33",
+    "https://daodejing.ru/ru/chapters/34",
+    "https://daodejing.ru/ru/chapters/35",
+    "https://daodejing.ru/ru/chapters/36",
+    "https://daodejing.ru/ru/chapters/37",
+    "https://daodejing.ru/ru/chapters/38",
+    "https://daodejing.ru/ru/chapters/39",
+    "https://daodejing.ru/ru/chapters/40",
+    "https://daodejing.ru/ru/chapters/41",
+    "https://daodejing.ru/ru/chapters/42",
+    "https://daodejing.ru/ru/chapters/43",
+    "https://daodejing.ru/ru/chapters/44",
+    "https://daodejing.ru/ru/chapters/45",
+    "https://daodejing.ru/ru/chapters/46",
+    "https://daodejing.ru/ru/chapters/47",
+    "https://daodejing.ru/ru/chapters/48",
+    "https://daodejing.ru/ru/chapters/49",
+    "https://daodejing.ru/ru/chapters/50",
+    "https://daodejing.ru/ru/chapters/51",
+    "https://daodejing.ru/ru/chapters/52",
+    "https://daodejing.ru/ru/chapters/53",
+    "https://daodejing.ru/ru/chapters/54",
+    "https://daodejing.ru/ru/chapters/55",
+    "https://daodejing.ru/ru/chapters/56",
+    "https://daodejing.ru/ru/chapters/57",
+    "https://daodejing.ru/ru/chapters/58",
+    "https://daodejing.ru/ru/chapters/59",
+    "https://daodejing.ru/ru/chapters/60",
+    "https://daodejing.ru/ru/chapters/61",
+    "https://daodejing.ru/ru/chapters/62",
+    "https://daodejing.ru/ru/chapters/63",
+    "https://daodejing.ru/ru/chapters/64",
+    "https://daodejing.ru/ru/chapters/65",
+    "https://daodejing.ru/ru/chapters/66",
+    "https://daodejing.ru/ru/chapters/67",
+    "https://daodejing.ru/ru/chapters/68",
+    "https://daodejing.ru/ru/chapters/69",
+    "https://daodejing.ru/ru/chapters/70",
+    "https://daodejing.ru/ru/chapters/71",
+    "https://daodejing.ru/ru/chapters/72",
+    "https://daodejing.ru/ru/chapters/73",
+    "https://daodejing.ru/ru/chapters/74",
+    "https://daodejing.ru/ru/chapters/75",
+    "https://daodejing.ru/ru/chapters/76",
+    "https://daodejing.ru/ru/chapters/77",
+    "https://daodejing.ru/ru/chapters/78",
+    "https://daodejing.ru/ru/chapters/79",
+    "https://daodejing.ru/ru/chapters/80",
+    "https://daodejing.ru/ru/chapters/81"
+  ],
+  "rights_status": "public_domain_translation",
+  "rights_note": "Translator died in 1877; translation is public domain. The source website states that spelling and punctuation were normalized to modern Russian.",
+  "attribution": "Архимандрит Даниил (Д. П. Сивиллов), перевод 1828 года; цифровая транскрипция daodejing.ru.",
+  "chapter_count": 81,
+  "chapters": [
+    {
+      "number": 1,
+      "url": "https://daodejing.ru/ru/chapters/01",
+      "file": "chapter-01.txt",
+      "characters": 849,
+      "page_sha256": "1cf1fd2270a7f657172289c15db564b16c3a48969bd1c435f8dd037faae6fac8"
+    },
+    {
+      "number": 2,
+      "url": "https://daodejing.ru/ru/chapters/02",
+      "file": "chapter-02.txt",
+      "characters": 1172,
+      "page_sha256": "1794dca09ca1a52cf19441186703dffd225c3ab63d186ad3475924d78b47b870"
+    },
+    {
+      "number": 3,
+      "url": "https://daodejing.ru/ru/chapters/03",
+      "file": "chapter-03.txt",
+      "characters": 1110,
+      "page_sha256": "d146a4f8296cf839b1d01c0562ecde46640707f470104da021a1d9a015ccd7c9"
+    },
+    {
+      "number": 4,
+      "url": "https://daodejing.ru/ru/chapters/04",
+      "file": "chapter-04.txt",
+      "characters": 728,
+      "page_sha256": "9a6d582e37a90ce62420a1d538cc8d743ab164fd726243bc23d9a2312ba0431b"
+    },
+    {
+      "number": 5,
+      "url": "https://daodejing.ru/ru/chapters/05",
+      "file": "chapter-05.txt",
+      "characters": 757,
+      "page_sha256": "aed5c7942060d6e5b9e11cca3041849c14e6b050cb1e0794d3fe5894336b714c"
+    },
+    {
+      "number": 6,
+      "url": "https://daodejing.ru/ru/chapters/06",
+      "file": "chapter-06.txt",
+      "characters": 408,
+      "page_sha256": "abac35d59e85752ffbff7f51f767af5645ce17dbeeb2ca6b712445df31634805"
+    },
+    {
+      "number": 7,
+      "url": "https://daodejing.ru/ru/chapters/07",
+      "file": "chapter-07.txt",
+      "characters": 833,
+      "page_sha256": "a44aa40c729163beda63eedd47bf5fb439368c0cb0f6beae8ef0f58438a7373c"
+    },
+    {
+      "number": 8,
+      "url": "https://daodejing.ru/ru/chapters/08",
+      "file": "chapter-08.txt",
+      "characters": 1026,
+      "page_sha256": "b2292afbaf7694c182ef694f1cac10fd93d405c5b7b69fa7a5cfa1eae8967816"
+    },
+    {
+      "number": 9,
+      "url": "https://daodejing.ru/ru/chapters/09",
+      "file": "chapter-09.txt",
+      "characters": 848,
+      "page_sha256": "cc693142a9b96b22eee52ba15889f4b2f060892ea7ebe2d4d808409ff9c4d325"
+    },
+    {
+      "number": 10,
+      "url": "https://daodejing.ru/ru/chapters/10",
+      "file": "chapter-10.txt",
+      "characters": 1471,
+      "page_sha256": "c5a73ba4a65f8cbd3c4a38dd7c6ece87c8ab6aa550564aa56ffaa40e3692cfb4"
+    },
+    {
+      "number": 11,
+      "url": "https://daodejing.ru/ru/chapters/11",
+      "file": "chapter-11.txt",
+      "characters": 736,
+      "page_sha256": "6048b2f945be8110bb9ac02379510ccb3681c6f352efb04cd81375942adec720"
+    },
+    {
+      "number": 12,
+      "url": "https://daodejing.ru/ru/chapters/12",
+      "file": "chapter-12.txt",
+      "characters": 1033,
+      "page_sha256": "b3d80c617e11a0164e0328f718a9f1bf87d4f4f505fa06e44ec607e6c05340e6"
+    },
+    {
+      "number": 13,
+      "url": "https://daodejing.ru/ru/chapters/13",
+      "file": "chapter-13.txt",
+      "characters": 1697,
+      "page_sha256": "9a7852f865fb923156a9090f825d18a8ef1b2b02352d1f047f01879dd1a2823b"
+    },
+    {
+      "number": 14,
+      "url": "https://daodejing.ru/ru/chapters/14",
+      "file": "chapter-14.txt",
+      "characters": 1098,
+      "page_sha256": "5c8db6b69d40ea18add5a1b958df839046712bd9066bf088f7bff68b531b3a25"
+    },
+    {
+      "number": 15,
+      "url": "https://daodejing.ru/ru/chapters/15",
+      "file": "chapter-15.txt",
+      "characters": 1622,
+      "page_sha256": "5a796472f0f761e5fca1adbc29e8460ad661b5d800be068c3b7a473b7ff31e8b"
+    },
+    {
+      "number": 16,
+      "url": "https://daodejing.ru/ru/chapters/16",
+      "file": "chapter-16.txt",
+      "characters": 1389,
+      "page_sha256": "16bdde055e1b411be7d658e6b8ff8e8eb2a768e0e6b58486be018a5485275fec"
+    },
+    {
+      "number": 17,
+      "url": "https://daodejing.ru/ru/chapters/17",
+      "file": "chapter-17.txt",
+      "characters": 380,
+      "page_sha256": "7b57194689e64e99ff7ac80a786f6866b742037fedbd28bb9270abf70cef7514"
+    },
+    {
+      "number": 18,
+      "url": "https://daodejing.ru/ru/chapters/18",
+      "file": "chapter-18.txt",
+      "characters": 2144,
+      "page_sha256": "0371313b8c820d050b1a846a1fe8a9c8d7de0b18577407855eb187aa16af31c6"
+    },
+    {
+      "number": 19,
+      "url": "https://daodejing.ru/ru/chapters/19",
+      "file": "chapter-19.txt",
+      "characters": 1464,
+      "page_sha256": "cf07e8dd2dc9fdd987519b3f17cd872b3b89a96d565e16a2b979a1cf3d38fc35"
+    },
+    {
+      "number": 20,
+      "url": "https://daodejing.ru/ru/chapters/20",
+      "file": "chapter-20.txt",
+      "characters": 1598,
+      "page_sha256": "cd621455fc411e83c76e0cb6504a1a3929d1adf94039c55b4611b9bb8659bb9d"
+    },
+    {
+      "number": 21,
+      "url": "https://daodejing.ru/ru/chapters/21",
+      "file": "chapter-21.txt",
+      "characters": 940,
+      "page_sha256": "ca6f2ce474336505458e402a6a61dd3dd07308490d849472cc6faf875ea56d9f"
+    },
+    {
+      "number": 22,
+      "url": "https://daodejing.ru/ru/chapters/22",
+      "file": "chapter-22.txt",
+      "characters": 1142,
+      "page_sha256": "d36630eb59aefea1a9d9ee5f2b2d1a0a30f4fb6f4fd2b14a9c12d5631ac8b369"
+    },
+    {
+      "number": 23,
+      "url": "https://daodejing.ru/ru/chapters/23",
+      "file": "chapter-23.txt",
+      "characters": 1723,
+      "page_sha256": "5660e3b58dee23f08a1c021438d9719b639dbdc53f5fe61cd716288c30c382ee"
+    },
+    {
+      "number": 24,
+      "url": "https://daodejing.ru/ru/chapters/24",
+      "file": "chapter-24.txt",
+      "characters": 703,
+      "page_sha256": "0f251e543e210e74c628d7fafd7c2ef17aa4c738a0a8f4d93841412f7dbdcddc"
+    },
+    {
+      "number": 25,
+      "url": "https://daodejing.ru/ru/chapters/25",
+      "file": "chapter-25.txt",
+      "characters": 992,
+      "page_sha256": "60824c5c84cb7e8c50b9ea9874ca16f2204c5e0c4207aba5010331015d4e08fa"
+    },
+    {
+      "number": 26,
+      "url": "https://daodejing.ru/ru/chapters/26",
+      "file": "chapter-26.txt",
+      "characters": 1104,
+      "page_sha256": "22262920c88c7cac53c4ec2d9f8d24c87b14cef183c3eb8e08ada46e9ba1c24b"
+    },
+    {
+      "number": 27,
+      "url": "https://daodejing.ru/ru/chapters/27",
+      "file": "chapter-27.txt",
+      "characters": 1937,
+      "page_sha256": "5c293d35d7bde535231939ed632ceab015c723ef352616a7e84f16c090060e82"
+    },
+    {
+      "number": 28,
+      "url": "https://daodejing.ru/ru/chapters/28",
+      "file": "chapter-28.txt",
+      "characters": 1481,
+      "page_sha256": "6d86080cda198a8da49e8b7532b8204aac64333071d020f71a87570e25143959"
+    },
+    {
+      "number": 29,
+      "url": "https://daodejing.ru/ru/chapters/29",
+      "file": "chapter-29.txt",
+      "characters": 1079,
+      "page_sha256": "5028a9aa79018bec062dd9dc72b68fb67104123250954bb07bfa16d4e5f9effd"
+    },
+    {
+      "number": 30,
+      "url": "https://daodejing.ru/ru/chapters/30",
+      "file": "chapter-30.txt",
+      "characters": 1254,
+      "page_sha256": "61d7cec3aa626afe203931c576644b9f9383c81a9341c3594215dd38bf7eac81"
+    },
+    {
+      "number": 31,
+      "url": "https://daodejing.ru/ru/chapters/31",
+      "file": "chapter-31.txt",
+      "characters": 1603,
+      "page_sha256": "4ce03b8d99c3115120743faa98f32428e4a3786540aaf3cda381458991b1b728"
+    },
+    {
+      "number": 32,
+      "url": "https://daodejing.ru/ru/chapters/32",
+      "file": "chapter-32.txt",
+      "characters": 1838,
+      "page_sha256": "4a7013f73d64aeb8d75923dbf73d821b4dc85970a4ed394263d88227bbc70a0f"
+    },
+    {
+      "number": 33,
+      "url": "https://daodejing.ru/ru/chapters/33",
+      "file": "chapter-33.txt",
+      "characters": 577,
+      "page_sha256": "52aaef9f6368e803c295318276c9ea418ede05f05b12811346eb6d34b993f22b"
+    },
+    {
+      "number": 34,
+      "url": "https://daodejing.ru/ru/chapters/34",
+      "file": "chapter-34.txt",
+      "characters": 869,
+      "page_sha256": "488a5019640d232ea2cbd92dfb94773c657193c942d4dd546319c3cc54c40d05"
+    },
+    {
+      "number": 35,
+      "url": "https://daodejing.ru/ru/chapters/35",
+      "file": "chapter-35.txt",
+      "characters": 898,
+      "page_sha256": "92360f1bb150a0160c1d73eb4fb52ed01b56f665fcef951d250273bfe373c9a0"
+    },
+    {
+      "number": 36,
+      "url": "https://daodejing.ru/ru/chapters/36",
+      "file": "chapter-36.txt",
+      "characters": 1202,
+      "page_sha256": "866457a3e5d6ba70ce810ffc041bddd75c469f80f439d1f92ea70baef4e86870"
+    },
+    {
+      "number": 37,
+      "url": "https://daodejing.ru/ru/chapters/37",
+      "file": "chapter-37.txt",
+      "characters": 995,
+      "page_sha256": "8cfe2c2c5c9cb0fc611473cbead2910b91cea95c29b82a1a135f1c0cad7b585d"
+    },
+    {
+      "number": 38,
+      "url": "https://daodejing.ru/ru/chapters/38",
+      "file": "chapter-38.txt",
+      "characters": 1750,
+      "page_sha256": "6dec88594c8ec141aa78c10e0e16f269663debd6852b1058b4c66285e58fce68"
+    },
+    {
+      "number": 39,
+      "url": "https://daodejing.ru/ru/chapters/39",
+      "file": "chapter-39.txt",
+      "characters": 2576,
+      "page_sha256": "fe176a5bf5ac86729f4f8c082f8ea4428e2ac08c8bfaf1c28215c8a344674e7d"
+    },
+    {
+      "number": 40,
+      "url": "https://daodejing.ru/ru/chapters/40",
+      "file": "chapter-40.txt",
+      "characters": 367,
+      "page_sha256": "1f0a3e72cc28d414e6a7776721bac8d79211872137b385b46dfab40ba4a32f98"
+    },
+    {
+      "number": 41,
+      "url": "https://daodejing.ru/ru/chapters/41",
+      "file": "chapter-41.txt",
+      "characters": 1945,
+      "page_sha256": "c08a7b62ce52958f3df743d30c1db32a86d5eec6952103716160a565b9ba9a21"
+    },
+    {
+      "number": 42,
+      "url": "https://daodejing.ru/ru/chapters/42",
+      "file": "chapter-42.txt",
+      "characters": 1156,
+      "page_sha256": "63339c9f8c9b5b5eaec832c29bbf44ff05196d99986d2d3c6f07b5c506f6f53f"
+    },
+    {
+      "number": 43,
+      "url": "https://daodejing.ru/ru/chapters/43",
+      "file": "chapter-43.txt",
+      "characters": 787,
+      "page_sha256": "2c023876eea9325a794436a39576faf2feb27cf5a69c5f8718ca4c24c36e88be"
+    },
+    {
+      "number": 44,
+      "url": "https://daodejing.ru/ru/chapters/44",
+      "file": "chapter-44.txt",
+      "characters": 601,
+      "page_sha256": "a8e14ce84794dadd3bd11ad5c18b7e692dd33483e224d4d6c8c2f60be30daf03"
+    },
+    {
+      "number": 45,
+      "url": "https://daodejing.ru/ru/chapters/45",
+      "file": "chapter-45.txt",
+      "characters": 1082,
+      "page_sha256": "5c6a39d1ff003fcc11dc6172d5109e2c8f82eb878924d2070c864c02fe818770"
+    },
+    {
+      "number": 46,
+      "url": "https://daodejing.ru/ru/chapters/46",
+      "file": "chapter-46.txt",
+      "characters": 510,
+      "page_sha256": "8524170bb7e5a79f3258cfd0931fa4992f0eabbc7801fe6705400b06b22e0726"
+    },
+    {
+      "number": 47,
+      "url": "https://daodejing.ru/ru/chapters/47",
+      "file": "chapter-47.txt",
+      "characters": 1038,
+      "page_sha256": "e42c329087fedf1b03eb94046dae4c669794daabe2970bf6a794b5813010ceba"
+    },
+    {
+      "number": 48,
+      "url": "https://daodejing.ru/ru/chapters/48",
+      "file": "chapter-48.txt",
+      "characters": 886,
+      "page_sha256": "9b800d64f0f53f8fffe4b47053e485f44ab1de164efd32d5090af4914da20e72"
+    },
+    {
+      "number": 49,
+      "url": "https://daodejing.ru/ru/chapters/49",
+      "file": "chapter-49.txt",
+      "characters": 684,
+      "page_sha256": "8399930fc3c43efefff1211c752c8b5aaa66ff68c15e6c8ad0fea4e74b23db5d"
+    },
+    {
+      "number": 50,
+      "url": "https://daodejing.ru/ru/chapters/50",
+      "file": "chapter-50.txt",
+      "characters": 973,
+      "page_sha256": "3bc558731356ebc150f8331d799db89eaa3e69e461e36e48753e2dc17b866af7"
+    },
+    {
+      "number": 51,
+      "url": "https://daodejing.ru/ru/chapters/51",
+      "file": "chapter-51.txt",
+      "characters": 1003,
+      "page_sha256": "fff1ee739928c9f40c92be8943e62175f0b173c73002d2550e1ab81e71b6bba2"
+    },
+    {
+      "number": 52,
+      "url": "https://daodejing.ru/ru/chapters/52",
+      "file": "chapter-52.txt",
+      "characters": 1010,
+      "page_sha256": "18acabc2a5a11c18ad637c96e5f8d5e8437f3782c02f47482e9c907bf55ebd16"
+    },
+    {
+      "number": 53,
+      "url": "https://daodejing.ru/ru/chapters/53",
+      "file": "chapter-53.txt",
+      "characters": 950,
+      "page_sha256": "0220d6bb6ae90a04a6db949f6b6fbc94ed614d690700de179eb08eca3cbc4d1f"
+    },
+    {
+      "number": 54,
+      "url": "https://daodejing.ru/ru/chapters/54",
+      "file": "chapter-54.txt",
+      "characters": 1790,
+      "page_sha256": "0c6aadab7c9ca0d095d71ac03051c84fda6d465022f5d3ac8ba51644cb0f07a8"
+    },
+    {
+      "number": 55,
+      "url": "https://daodejing.ru/ru/chapters/55",
+      "file": "chapter-55.txt",
+      "characters": 1489,
+      "page_sha256": "495ab9a38aa269b813613c645f92c520222e1a8af039cab8c11d94a5858e484a"
+    },
+    {
+      "number": 56,
+      "url": "https://daodejing.ru/ru/chapters/56",
+      "file": "chapter-56.txt",
+      "characters": 882,
+      "page_sha256": "150bac1f49dd3130e1fe0b724bebf52648d1cee3e510b8f6ba099dc41ad891ee"
+    },
+    {
+      "number": 57,
+      "url": "https://daodejing.ru/ru/chapters/57",
+      "file": "chapter-57.txt",
+      "characters": 1403,
+      "page_sha256": "9dbb5e2fd2af800d05880907132171d2a5b290d39d08ac2efb21b4434a82b387"
+    },
+    {
+      "number": 58,
+      "url": "https://daodejing.ru/ru/chapters/58",
+      "file": "chapter-58.txt",
+      "characters": 1599,
+      "page_sha256": "b2ed99a9715c4bbf613f632be65868c02096adbe13a34a8fa9a09fb15767e852"
+    },
+    {
+      "number": 59,
+      "url": "https://daodejing.ru/ru/chapters/59",
+      "file": "chapter-59.txt",
+      "characters": 969,
+      "page_sha256": "a73c3254e8065ab81f880f730a68207517d4182075e2b451041f17eb5535f87e"
+    },
+    {
+      "number": 60,
+      "url": "https://daodejing.ru/ru/chapters/60",
+      "file": "chapter-60.txt",
+      "characters": 1215,
+      "page_sha256": "d7fee3cf5d385dbf33e1ba2359ba98a22bd9c7b2eaac01388f929749fe6c6220"
+    },
+    {
+      "number": 61,
+      "url": "https://daodejing.ru/ru/chapters/61",
+      "file": "chapter-61.txt",
+      "characters": 1373,
+      "page_sha256": "cd6e3e453a5def6578aa9bdd826af5c0f8d260cf75cf51b483984ee967896e47"
+    },
+    {
+      "number": 62,
+      "url": "https://daodejing.ru/ru/chapters/62",
+      "file": "chapter-62.txt",
+      "characters": 954,
+      "page_sha256": "5eba0e2110e79490aaa1caa836ce8491b780b863187d102932f9456fdb9f9ad4"
+    },
+    {
+      "number": 63,
+      "url": "https://daodejing.ru/ru/chapters/63",
+      "file": "chapter-63.txt",
+      "characters": 1267,
+      "page_sha256": "80b0e2c90b1ce5f2b1e8b6e52637f6d219178c7729f7a0ba427744e7ae5bcb0c"
+    },
+    {
+      "number": 64,
+      "url": "https://daodejing.ru/ru/chapters/64",
+      "file": "chapter-64.txt",
+      "characters": 1732,
+      "page_sha256": "ed9245cd004406a59c0deba9296c00b58aaf346d3dff4291fb9170bf3d105155"
+    },
+    {
+      "number": 65,
+      "url": "https://daodejing.ru/ru/chapters/65",
+      "file": "chapter-65.txt",
+      "characters": 1159,
+      "page_sha256": "9f226a8a46737641ffd16aa00d59d5b81937d192a9a93116b434853bff485329"
+    },
+    {
+      "number": 66,
+      "url": "https://daodejing.ru/ru/chapters/66",
+      "file": "chapter-66.txt",
+      "characters": 926,
+      "page_sha256": "f9d13198df34f9acba2b6f1157f309bdb3cea136d280bb7e88738e458357ec41"
+    },
+    {
+      "number": 67,
+      "url": "https://daodejing.ru/ru/chapters/67",
+      "file": "chapter-67.txt",
+      "characters": 1354,
+      "page_sha256": "496b11847dfbee3c3c18dc5b0c5fad6ff35eb257994962c21d7659cda27c390d"
+    },
+    {
+      "number": 68,
+      "url": "https://daodejing.ru/ru/chapters/68",
+      "file": "chapter-68.txt",
+      "characters": 730,
+      "page_sha256": "df6b2e4bb531611ea8f9a493ec885f79242b4b4720be90e46777939471cce2e9"
+    },
+    {
+      "number": 69,
+      "url": "https://daodejing.ru/ru/chapters/69",
+      "file": "chapter-69.txt",
+      "characters": 1342,
+      "page_sha256": "6ce326d47f37a28db5f740cd5cd4445dd16b9b56073d1e27b9ea954062cf3582"
+    },
+    {
+      "number": 70,
+      "url": "https://daodejing.ru/ru/chapters/70",
+      "file": "chapter-70.txt",
+      "characters": 1006,
+      "page_sha256": "8e7364612715ba34133bc9e037ae3f76eb97fbc6b17c33c4102098d1dbe5a07c"
+    },
+    {
+      "number": 71,
+      "url": "https://daodejing.ru/ru/chapters/71",
+      "file": "chapter-71.txt",
+      "characters": 387,
+      "page_sha256": "b80f9012e55f4c7421be4242419ebee0dfd4f3b9e563ad8d9f3b29a4f30a4d0e"
+    },
+    {
+      "number": 72,
+      "url": "https://daodejing.ru/ru/chapters/72",
+      "file": "chapter-72.txt",
+      "characters": 645,
+      "page_sha256": "0eb6227d965b396b83449872c3fa8f1ee562bbacd0efe788278ead46c8b8cf17"
+    },
+    {
+      "number": 73,
+      "url": "https://daodejing.ru/ru/chapters/73",
+      "file": "chapter-73.txt",
+      "characters": 1011,
+      "page_sha256": "f5cc42a943ac4e52c337f4a20458448f6044e277f755aea3743d8c96bb3e694e"
+    },
+    {
+      "number": 74,
+      "url": "https://daodejing.ru/ru/chapters/74",
+      "file": "chapter-74.txt",
+      "characters": 1054,
+      "page_sha256": "d4a200368ec240124c9330b0aaec4dab24920adb6e4dbea75b487f3c39a0a917"
+    },
+    {
+      "number": 75,
+      "url": "https://daodejing.ru/ru/chapters/75",
+      "file": "chapter-75.txt",
+      "characters": 849,
+      "page_sha256": "c13514ea397d63a82b40df31ca9afe009e47fb38bf1c1945a9ff1e2e647f8c00"
+    },
+    {
+      "number": 76,
+      "url": "https://daodejing.ru/ru/chapters/76",
+      "file": "chapter-76.txt",
+      "characters": 692,
+      "page_sha256": "38e37e69a23359778dbb37c4d7e75d0a5c485273f606db1a643e04538151eb69"
+    },
+    {
+      "number": 77,
+      "url": "https://daodejing.ru/ru/chapters/77",
+      "file": "chapter-77.txt",
+      "characters": 1584,
+      "page_sha256": "863237e48989ea330dd26f91ae56ca5f081fcd5df9869d64357b6a63b3506126"
+    },
+    {
+      "number": 78,
+      "url": "https://daodejing.ru/ru/chapters/78",
+      "file": "chapter-78.txt",
+      "characters": 920,
+      "page_sha256": "6ffaf2459cc19402308f2f2445cd412d86458a2da6ec4869e18d0708bcf381ad"
+    },
+    {
+      "number": 79,
+      "url": "https://daodejing.ru/ru/chapters/79",
+      "file": "chapter-79.txt",
+      "characters": 791,
+      "page_sha256": "e6a68dda45fb0a5601ea2149ecc0ee9cf2679e17009377a1b122ecd4d70d82e4"
+    },
+    {
+      "number": 80,
+      "url": "https://daodejing.ru/ru/chapters/80",
+      "file": "chapter-80.txt",
+      "characters": 1311,
+      "page_sha256": "a18b5135315cb57878a438f7b2bcc5a974734585be53a156f3273c5aaf03255c"
+    },
+    {
+      "number": 81,
+      "url": "https://daodejing.ru/ru/chapters/81",
+      "file": "chapter-81.txt",
+      "characters": 1183,
+      "page_sha256": "bc735e809922c9fd7e10157f03e533b6579c70b11593a4396702090538e58964"
+    }
+  ]
+}
