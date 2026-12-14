@@ -2,28 +2,29 @@ name: Daily sacred-text publications
 
 # Scheduling will be re-enabled after the six passage libraries pass review.
 # Until then, run this workflow manually for previews and explicit tests.
-workflow_dispatch:
-  inputs:
-    book:
-      description: "Книга для ручной проверки"
-      required: true
-      type: choice
-      options:
-        - quran
-        - dhammapada
-        - bible
-        - bhagavad_gita
-        - tao_te_ching
-        - torah
-    action:
-      description: "Предпросмотр или настоящая публикация"
-      required: true
-      default: preview
-      type: choice
-      options:
-        - preview
-        - publish
-        - validate_access
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: "Книга для ручной проверки"
+        required: true
+        type: choice
+        options:
+          - quran
+          - dhammapada
+          - bible
+          - bhagavad_gita
+          - tao_te_ching
+          - torah
+      action:
+        description: "Предпросмотр или настоящая публикация"
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - publish
+          - validate_access
 
 permissions:
   contents: write
