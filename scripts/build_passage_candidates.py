@@ -86,15 +86,34 @@ def make_candidate(
     source_url: str,
     rights_note: str,
 ) -> dict:
+    cleaned = clean_text(text)
+    flags = []
+    if re.search(r"\\?\\s*\\?", cleaned):
+        flags.append("source_contains_question_mark_artifacts")
+    if re.search(r"\\{[^{}]*\\}", cleaned):
+        flags.append("contains_braced_editorial_note")
+    if len(cleaned) > 900:
+        flags.append("check_excerpt_length")
     return {
         "id": candidate_id,
         "reference": reference,
-        "text": clean_text(text),
+        "text": cleaned,
         "translation": translation,
         "source_url": source_url,
         "rights_note": rights_note,
+        "review_flags": flags,
         "approved": False,
     }
+
+
+def evenly_spaced(items: list[dict], limit: int) -> list[dict]:
+    """Choose a representative spread across the full source, not its opening."""
+    if len(items) <= limit:
+        return list(items)
+    if limit <= 1:
+        return [items[0]]
+    indexes = [round(i * (len(items) - 1) / (limit - 1)) for i in range(limit)]
+    return [items[index] for index in indexes]
 
 
 def pack_numbered_records(records: list[dict], max_chars: int = MAX_CHARS) -> list[tuple[str, str]]:
@@ -158,7 +177,7 @@ def parse_quran() -> list[dict]:
                 number = int(verse.group(2))
             elif verse.group(3):
                 number = int(verse.group(3))
-            text = clean_text(verse.group(5))
+            text = clean_text(strip_braced_notes(verse.group(5)))
             if text:
                 records.append({
                     "chapter": current_sura,
@@ -252,7 +271,8 @@ def parse_bible_files(filenames: list[str], book_id: str, prefix: str) -> list[d
                     "text": text,
                 })
         grouped = pack_numbered_records(records, 600)
-        for n, (reference, passage_text) in enumerate(grouped[:4], 1):
+        # Pick four excerpts distributed across the whole book rather than the opening chapters.
+        for n, (reference, passage_text) in enumerate(evenly_spaced(grouped, 4), 1):
             output.append(make_candidate(
                 book_id, f"{prefix}-{stem}-{n:02d}", reference, passage_text,
                 "Русский Синодальный перевод",
