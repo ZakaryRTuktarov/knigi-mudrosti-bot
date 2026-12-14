@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Source registry only. Full text files have not yet been imported. Do not enable publication until each book has a complete, verified text file and parser tests pass.",
+  "note": "Реестр семи книг и источников. Это не сама библиотека: полные текстовые файлы ещё не импортированы. Публикацию не включать, пока для каждого текста не проверены полнота, структура, атрибуция и права.",
   "books": {
     "quran": {
       "title": "Коран",
@@ -48,9 +48,16 @@
       "source_url": "https://arsvajrae.com/ru/sources/books/dao-de-jing/",
       "rights_status": "CC_BY_4_0_claimed_by_source",
       "rights_note": "Страница источника указывает CC BY 4.0 для перевода; при распространении сохранить атрибуцию и ссылку на лицензию."
+    },
+    "upanishads": {
+      "title": "Упанишады",
+      "translation": "Сва́ми Парамананда (русский перевод на основе английского издания)",
+      "source_url": "https://arsvajrae.com/ru/sources/books/upanishads/",
+      "original_source_url": "https://www.gutenberg.org/ebooks/3283",
+      "rights_status": "CC_BY_NC_SA_4_0_noncommercial_only",
+      "rights_note": "Русский перевод на Ars Vajrae указан под CC BY-NC-SA 4.0. Можно распространять с атрибуцией и на тех же условиях, но нельзя использовать в коммерческих целях или в канале с рекламной монетизацией. Для коммерческой публикации нужен другой перевод с подтверждёнными правами либо самостоятельный перевод с общественного достояния.",
+      "import_status": "not_downloaded"
     }
   },
-  "excluded": [
-    "upanishads"
-  ]
+  "excluded": []
 }
