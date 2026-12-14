@@ -1,0 +1,38 @@
+name: Import Dhammapada CC0 text
+
+on:
+  push:
+    paths:
+      - "scripts/import_dhammapada.py"
+      - ".github/workflows/import-dhammapada.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-dhammapada-text
+  cancel-in-progress: false
+
+jobs:
+  import-dhammapada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download and validate full Dhammapada
+        run: python scripts/import_dhammapada.py
+      - name: Commit imported text
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fulltexts/dhammapada
+          if ! git diff --cached --quiet; then
+            git commit -m "Import complete Russian Dhammapada CC0 text"
+            git push
+          fi
