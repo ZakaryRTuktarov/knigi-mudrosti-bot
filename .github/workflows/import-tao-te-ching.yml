@@ -1,0 +1,38 @@
+name: Import Tao Te Ching 1828
+
+on:
+  push:
+    paths:
+      - "scripts/import_tao_te_ching.py"
+      - ".github/workflows/import-tao-te-ching.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-tao-te-ching
+  cancel-in-progress: false
+
+jobs:
+  import-tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download and validate all 81 chapters
+        run: python scripts/import_tao_te_ching.py
+      - name: Commit imported text
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+ZakaryRTuktarov@users.noreply.github.com"
+          git add data/fulltexts/tao_te_ching
+          if ! git diff --cached --quiet; then
+            git commit -m "Import complete 1828 Sivillov Tao Te Ching"
+            git push
+          fi
