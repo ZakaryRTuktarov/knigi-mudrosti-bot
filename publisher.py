@@ -9,7 +9,7 @@ import random
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,6 +38,58 @@ BOOKS = {
     "tao_te_ching": {"name": "ДАО ДЭ ЦЗИН", "tags": "#ДаоДэЦзин #Даосизм #ЛаоЦзы"},
     "torah": {"name": "ТОРА", "tags": "#Тора #Иудаизм #Пятикнижие"},
 }
+
+# One shared editorial theme for all six daily publications.
+DAILY_THEMES = (
+    ("compassion", "Сострадание"),
+    ("patience", "Терпение"),
+    ("impermanence", "Непостоянство и смерть"),
+    ("non_attachment", "Свобода от привязанностей"),
+    ("truth", "Правда и честность"),
+    ("wisdom", "Мудрость"),
+    ("peace", "Покой и радость"),
+)
+THEME_LABELS = dict(DAILY_THEMES)
+DAILY_START_HOUR = 8
+DAILY_END_HOUR = 22
+DAILY_MINUTE_STEP = 5
+
+
+def theme_for_day(day: date) -> tuple[str, str]:
+    """Return the same theme for every post on a given weekday."""
+    return DAILY_THEMES[day.weekday()]
+
+
+def build_daily_plan(day: date) -> list[dict]:
+    """Create a reproducible random plan: six books, six distinct hours, Moscow time."""
+    rng = random.Random(f"knigi-mudrosti:{day.isoformat()}")
+    order = list(BOOKS)
+    offset = day.toordinal() % len(order)
+    order = order[offset:] + order[:offset]
+    hours = sorted(rng.sample(range(DAILY_START_HOUR, DAILY_END_HOUR + 1), len(order)))
+    theme_id, theme_label = theme_for_day(day)
+    plan = []
+    for book_id, hour in zip(order, hours):
+        minute = rng.randrange(60 // DAILY_MINUTE_STEP) * DAILY_MINUTE_STEP
+        scheduled_at = datetime(day.year, day.month, day.day, hour, minute, tzinfo=TZ)
+        plan.append({
+            "book_id": book_id,
+            "scheduled_at": scheduled_at,
+            "theme_id": theme_id,
+            "theme_label": theme_label,
+            "slot_key": f"{day.isoformat()}-{hour:02d}:{minute:02d}-{book_id}",
+        })
+    return plan
+
+
+def next_due_publication(now: datetime, state: dict) -> dict | None:
+    """Find the oldest due slot that has not already been published."""
+    local_now = now.astimezone(TZ)
+    published = set(state.get("published_slots", []))
+    for item in build_daily_plan(local_now.date()):
+        if item["scheduled_at"] <= local_now and item["slot_key"] not in published:
+            return item
+    return None
 
 
 def read_json(path: Path, default):
@@ -102,27 +154,33 @@ def validate_passages(
         raise RuntimeError("Библиотека пока не готова к публикации:\n- " + "\n- ".join(errors))
 
 
-def choose_passage(book_id: str, passages: dict, state: dict) -> dict:
+def choose_passage(book_id: str, passages: dict, state: dict, theme_id: str | None = None) -> dict:
     entries = [p for p in passages.get(book_id, []) if isinstance(p, dict) and p.get("approved") is True]
+    if theme_id:
+        entries = [p for p in entries if theme_id in p.get("themes", [])]
     recent = set(state.get("recent", {}).get(book_id, []))
     candidates = [p for p in entries if p["id"] not in recent]
     if not candidates:
         candidates = entries
     if not candidates:
+        if theme_id:
+            raise RuntimeError(f"Нет утверждённых отрывков для {book_id} по теме «{THEME_LABELS.get(theme_id, theme_id)}»")
         raise RuntimeError(f"Нет утверждённых отрывков для {book_id}")
     return random.SystemRandom().choice(candidates)
 
 
-def format_message(book_id: str, passage: dict) -> str:
+def format_message(book_id: str, passage: dict, theme_id: str | None = None) -> str:
     book = BOOKS[book_id]
-    parts = [
-        book["name"],
+    parts = [book["name"]]
+    if theme_id:
+        parts.append(f"Тема дня: {THEME_LABELS[theme_id]}")
+    parts.extend([
         passage["reference"],
         passage["text"],
         f"Перевод: {passage['translation']}",
         f"Источник: {passage['source_url']}",
         book["tags"],
-    ]
+    ])
     message = "\n\n".join(parts)
     if len(message) > 4096:
         raise RuntimeError(f"Сообщение длиннее лимита Telegram (4096 символов): {passage['id']}")
@@ -172,7 +230,7 @@ def save_state(state: dict) -> None:
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
+def publish(book_id: str, slot_key: str, dry_run: bool = False, theme_id: str | None = None) -> int:
     if book_id not in BOOKS:
         raise RuntimeError(f"Неизвестная книга: {book_id}")
 
@@ -184,8 +242,8 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
     passages = read_json(DATA_PATH, {})
     # A preview or one publication must not depend on the readiness of other books.
     validate_passages(passages, book_ids=[book_id])
-    passage = choose_passage(book_id, passages, state)
-    message = format_message(book_id, passage)
+    passage = choose_passage(book_id, passages, state, theme_id=theme_id)
+    message = format_message(book_id, passage, theme_id=theme_id)
 
     if dry_run:
         print(message)
@@ -202,6 +260,21 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
     print(f"Опубликовано: {BOOKS[book_id]['name']} / {passage['reference']} / {slot_key}")
     return 0
 
+
+
+def publish_due(now: datetime | None = None) -> int:
+    """Publish at most one due daily slot; safe to call from a five-minute cron."""
+    local_now = now.astimezone(TZ) if now else datetime.now(TZ)
+    state = read_json(STATE_PATH, {"published_slots": [], "recent": {}, "telegram_message_ids": []})
+    item = next_due_publication(local_now, state)
+    if item is None:
+        print("Сейчас нет неопубликованного слота.")
+        return 0
+    return publish(
+        item["book_id"],
+        item["slot_key"],
+        theme_id=item["theme_id"],
+    )
 
 def check_telegram_access() -> int:
     """Verify bot token and channel posting rights without sending a message."""
@@ -249,13 +322,26 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Показать публикацию, не отправляя её")
     parser.add_argument("--check-access", action="store_true", help="Проверить токен и права бота без публикации")
     parser.add_argument("--book", choices=sorted(BOOKS), help="Книга для ручного запуска")
-    parser.add_argument("--cron", help="Точное выражение cron из события GitHub Actions")
+    parser.add_argument("--cron", help="Устаревший статический слот cron (для совместимости)")
+    parser.add_argument("--daily", action="store_true", help="Опубликовать один созревший слот ежедневного плана")
+    parser.add_argument("--show-plan", action="store_true", help="Показать случайное расписание на дату, без публикации")
+    parser.add_argument("--date", help="Дата для --show-plan в формате YYYY-MM-DD")
     args = parser.parse_args()
 
     if args.check_access:
         return check_telegram_access()
 
     now = datetime.now(TZ)
+    if args.show_plan:
+        plan_day = date.fromisoformat(args.date) if args.date else now.date()
+        for item in build_daily_plan(plan_day):
+            print(
+                f"{item['scheduled_at']:%Y-%m-%d %H:%M %Z} — "
+                f"{BOOKS[item['book_id']]['name']} — тема: {item['theme_label']}"
+            )
+        return 0
+    if args.daily:
+        return publish_due(now)
     if args.cron:
         scheduled_hour, book_id = resolve_schedule(args.cron)
         slot_key = f"{now:%Y-%m-%d}-{scheduled_hour:02d}:00"
