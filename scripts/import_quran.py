@@ -8,7 +8,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-SOURCE_URL = "https://lib.ru/RELIGION/ISLAM/koran_sab.txt"
+SOURCE_URL = "https://lib.ru/RELIGION/ISLAM/koran_sab.txt?format=_Ascii.txt"
 OUT = Path("data/fulltexts/quran")
 RAW_PATH = OUT / "koran_sab.txt"
 SURAH_PATH = OUT / "surahs.json"
@@ -28,6 +28,9 @@ def download() -> bytes:
         content_type = response.headers.get("Content-Type", "")
     if len(payload) < 100_000:
         raise RuntimeError(f"Источник вернул подозрительно маленький файл: {len(payload)} bytes; {content_type}")
+    prefix = payload[:300].lower()
+    if b"<html" in prefix or b"<form" in prefix:
+        raise RuntimeError(f"Источник вернул HTML вместо текста: {content_type}; {payload[:500]!r}")
     return payload
 
 
