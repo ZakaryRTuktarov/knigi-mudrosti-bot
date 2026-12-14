@@ -202,7 +202,7 @@ def main() -> int:
         ("brihadaranyaka", "Brihadâranyaka-upanishad", "Brihadaranyaka Upanishad"),
         ("svetasvatara", "Svetâsvatara-upanishad", "Svetasvatara Upanishad"),
         ("prasna", "Prasña-upanishad", "Prasna Upanishad"),
-        ("maitrayani", "Maitrâyana-brâhmana-upanishad", "Maitrayaniya Brahmana Upanishad"),
+        ("maitrayani", "Maitrâyana-brâhamana-upanishad", "Maitrayaniya Brahmana Upanishad"),
     ]
     for short_name, slug, display_name in volume_15_texts:
         manifest["texts"].append(import_wikisource_text(short_name, 15, slug, display_name, 1884))
