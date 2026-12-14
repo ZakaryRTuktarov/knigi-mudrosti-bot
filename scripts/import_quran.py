@@ -35,16 +35,21 @@ def download() -> bytes:
 
 
 def decode(payload: bytes) -> str:
-    for encoding in ("utf-8-sig", "cp1251"):
+    # Lib.ru's plain-text export is traditionally encoded in KOI8-R.
+    for encoding in ("utf-8-sig", "koi8-r", "cp1251"):
         try:
-            return payload.decode(encoding)
+            decoded = payload.decode(encoding)
+            if "Сура" in decoded or "сура" in decoded.lower():
+                return decoded
         except UnicodeDecodeError:
             continue
-    raise RuntimeError("Не удалось распознать кодировку скачанного текста")
+    raise RuntimeError("Не удалось распознать кодировку скачанного текста (UTF-8/KOI8-R/CP1251)")
 
 
 def parse_surahs(text: str) -> list[dict]:
-    heading = re.compile(r"^\s*##\s*Сура\s+(\d+)\s*(.*?)\s*$", re.IGNORECASE)
+    # Remove Lib.ru's legacy inline control markers around headings.
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
+    heading = re.compile(r"^\s*(?:##\s*)?Сура\s+(\d+)\s*(.*?)\s*$", re.IGNORECASE | re.MULTILINE)
     matches = list(heading.finditer(text))
     if not matches:
         sample = repr(text[:1200])
