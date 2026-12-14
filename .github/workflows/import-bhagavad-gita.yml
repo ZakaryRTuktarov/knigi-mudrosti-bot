@@ -1,0 +1,38 @@
+name: Import Bhagavad Gita 1788
+
+on:
+  push:
+    paths:
+      - "scripts/import_bhagavad_gita.py"
+      - ".github/workflows/import-bhagavad-gita.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-bhagavad-gita
+  cancel-in-progress: false
+
+jobs:
+  import-gita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download and validate all 18 chapters
+        run: python scripts/import_bhagavad_gita.py
+      - name: Commit imported text
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+ZakaryRTuktarov@users.noreply.github.com"
+          git add data/fulltexts/bhagavad_gita
+          if ! git diff --cached --quiet; then
+            git commit -m "Import complete 1788 Petrov Bhagavad Gita"
+            git push
+          fi
