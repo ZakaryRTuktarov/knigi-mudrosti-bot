@@ -51,6 +51,22 @@ BIBLE_BOOK_TITLES = {
 }
 
 
+def strip_braced_notes(value: str) -> str:
+    """Drop balanced {editorial notes}; preserve ordinary text outside braces."""
+    output: list[str] = []
+    depth = 0
+    for char in value:
+        if char == "{":
+            depth += 1
+            continue
+        if char == "}" and depth:
+            depth -= 1
+            continue
+        if depth == 0:
+            output.append(char)
+    return "".join(output)
+
+
 def clean_text(value: str) -> str:
     value = html.unescape(value)
     value = re.sub(r"<[^>]+>", "", value)
@@ -155,9 +171,9 @@ def parse_quran() -> list[dict]:
     return [
         make_candidate(
             "quran", f"quran-draft-{i:03d}", ref, text,
-            "Г. С. Саблуков, перевод 1878; издание 1907",
+            "Г. С. Саблуков, первое издание 1877; цифровой текст по изданию 1907",
             "https://lib.ru/RELIGION/ISLAM/koran_sab.txt?format=_Ascii.txt",
-            "ЧЕРНОВИК: Lib.ru помечает перевод как общественное достояние; перед публикацией сверить текст, ссылки и атрибуцию.",
+            "ЧЕРНОВИК: Lib.ru помечает перевод как общественное достояние; сверить транскрипцию и атрибуцию.",
         )
         for i, (ref, text) in enumerate(grouped, 1)
     ]
@@ -241,7 +257,7 @@ def parse_bible_files(filenames: list[str], book_id: str, prefix: str) -> list[d
                 book_id, f"{prefix}-{stem}-{n:02d}", reference, passage_text,
                 "Русский Синодальный перевод",
                 "https://github.com/onlydotbible/rst#readme",
-                "ЧЕРНОВИК: исходный репозиторий заявляет Public Domain, но статус конкретной редакции и основания для коммерческого использования требуют проверки.",
+                "ЧЕРНОВИК: eBible.org относит Синодальный перевод к Public Domain; сверить точное совпадение цифровой редакции с опубликованным источником и сохранить атрибуцию.",
             ))
     return output
 
@@ -266,8 +282,11 @@ def parse_gita() -> list[dict]:
         content = path.read_text(encoding="utf-8")
         markers = list(marker.finditer(content))
         records = []
-        for idx, match in enumerate(markers[:-1]):
-            segment = clean_text(content[match.end():markers[idx + 1].start()])
+        # Include the final verse marker too; previously it was dropped.
+        for idx, match in enumerate(markers):
+            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(content)
+            segment = strip_braced_notes(content[match.end():end])
+            segment = clean_text(segment)
             cyrillic = len(re.findall(r"[А-Яа-яЁё]", segment))
             letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", segment))
             if cyrillic < 35 or not letters or cyrillic / letters < 0.60:
@@ -283,9 +302,9 @@ def parse_gita() -> list[dict]:
             candidates.append(make_candidate(
                 "bhagavad_gita", f"gita-draft-{chapter:02d}-{n:02d}",
                 reference, passage_text,
-                "А. А. Петров, перевод с английского перевода Ч. Уилкинса",
+                "Александр Андреевич Петров; перевод с английского перевода Чарльза Уилкинса; русское издание 1788 года",
                 "https://www.mygita.ru/book/24",
-                "ЧЕРНОВИК: исторический перевод; проверить точность выделения русского текста, примечания и библиографию.",
+                "ЧЕРНОВИК: каталог РНБ подтверждает издание 1788 года и переводчика А. А. Петрова (1760–1793). Проверить полный текст, авторские примечания и транскрипцию цифровой копии.",
             ))
     return candidates
 
@@ -325,7 +344,7 @@ def parse_tao() -> list[dict]:
                 f"Глава {chapter['number']}" if len(chunks) == 1 else f"Глава {chapter['number']}, фрагмент {n}",
                 chunk, "Архимандрит Даниил (Д. П. Сивиллов), перевод 1828 года",
                 chapter.get("url", "https://daodejing.ru/ru/translations/sivillov"),
-                "ЧЕРНОВИК: перевод общественное достояние по сроку охраны; сайт сообщает о нормализации орфографии и пунктуации. Сверить текст с главой.",
+                "ЧЕРНОВИК: переводчик умер в 1877 году; проверить текст опубликованной транскрипции и редакционные изменения сайта.",
             ))
     return candidates
 
