@@ -158,6 +158,11 @@ def main() -> int:
         page_html = get(metadata["page"])
         epub_url = find_russian_epub(metadata["page"], page_html)
         epub = get(epub_url)
+        if not epub.startswith(b"PK"):
+            raise RuntimeError(
+                f"Ожидался EPUB по ссылке {epub_url}, получено {len(epub)} bytes; "
+                f"первые байты: {epub[:500]!r}"
+            )
         text = extract_epub(epub)
 
         out = ROOT / book_id
