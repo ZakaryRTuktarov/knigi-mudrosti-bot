@@ -50,6 +50,18 @@ class CandidateGeneratorTests(unittest.TestCase):
     def test_braced_note_removal_handles_nested_braces(self):
         self.assertEqual(strip_braced_notes("Текст {сноска {внутри}} конец"), "Текст  конец")
 
+    def test_candidate_flags_source_encoding_artifacts(self):
+        candidate = make_candidate(
+            "quran", "draft-2", "Сура 2, аят 1", "Текст ? ? с артефактом",
+            "Перевод", "https://example.org", "Нужна сверка",
+        )
+        self.assertIn("source_contains_question_mark_artifacts", candidate["review_flags"])
+
+    def test_even_spacing_covers_start_middle_and_end(self):
+        values = [{"id": str(i)} for i in range(100)]
+        selected = evenly_spaced(values, 4)
+        self.assertEqual([item["id"] for item in selected], ["0", "33", "66", "99"])
+
 
 if __name__ == "__main__":
     unittest.main()
