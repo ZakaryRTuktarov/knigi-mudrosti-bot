@@ -271,33 +271,37 @@ def parse_bible_and_torah() -> tuple[list[dict], list[dict]]:
     return bible, torah
 
 
+def parse_gita_verse_records(content: str, chapter: int) -> list[dict]:
+    """Extract Russian Petrov verse text, excluding bracketed translator notes."""
+    marker = re.compile(r"\|\|(\d+)-(\d+)\|\|")
+    markers = list(marker.finditer(content))
+    records = []
+    for idx, match in enumerate(markers):
+        end = markers[idx + 1].start() if idx + 1 < len(markers) else len(content)
+        segment = clean_text(strip_braced_notes(content[match.end():end]))
+        cyrillic = len(re.findall(r"[А-Яа-яЁё]", segment))
+        letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", segment))
+        if cyrillic < 35 or not letters or cyrillic / letters < 0.60:
+            continue
+        records.append({
+            "chapter": chapter,
+            "chapter_label": f"Глава {chapter}",
+            "reference_mode": "gita",
+            "number": int(match.group(2)),
+            "text": segment,
+        })
+    return records
+
+
 def parse_gita() -> list[dict]:
     candidates: list[dict] = []
-    marker = re.compile(r"\|\|(\d+)-(\d+)\|\|")
     for path in sorted((FULLTEXTS / "bhagavad_gita").glob("chapter-*.txt")):
         chapter_match = re.search(r"chapter-(\d+)", path.name)
         if not chapter_match:
             continue
         chapter = int(chapter_match.group(1))
         content = path.read_text(encoding="utf-8")
-        markers = list(marker.finditer(content))
-        records = []
-        # Include the final verse marker too; previously it was dropped.
-        for idx, match in enumerate(markers):
-            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(content)
-            segment = strip_braced_notes(content[match.end():end])
-            segment = clean_text(segment)
-            cyrillic = len(re.findall(r"[А-Яа-яЁё]", segment))
-            letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", segment))
-            if cyrillic < 35 or not letters or cyrillic / letters < 0.60:
-                continue
-            records.append({
-                "chapter": chapter,
-                "chapter_label": f"Глава {chapter}",
-                "reference_mode": "gita",
-                "number": int(match.group(2)),
-                "text": segment,
-            })
+        records = parse_gita_verse_records(content, chapter)
         for n, (reference, passage_text) in enumerate(pack_numbered_records(records, 600), 1):
             candidates.append(make_candidate(
                 "bhagavad_gita", f"gita-draft-{chapter:02d}-{n:02d}",
