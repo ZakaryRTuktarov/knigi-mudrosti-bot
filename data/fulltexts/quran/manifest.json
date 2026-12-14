@@ -1,9 +1,9 @@
 {
   "title": "Коран",
   "translation": "Гордий Семёнович Саблуков",
-  "edition": "Казань, Центральная типография, 1907 (перевод впервые издан в 1878)",
+  "edition": "Первое издание перевода — Казань, 1877; используемый цифровой текст основан на третьем издании, Казань, Центральная типография, 1907. В отдельных описаниях ранних изданий встречается дата 1878.",
   "source_url": "https://lib.ru/RELIGION/ISLAM/koran_sab.txt?format=_Ascii.txt",
-  "source_rights_statement": "Lib.ru marks the translation as public domain",
+  "source_rights_statement": "Lib.ru marks the translation as public domain. Российская государственная библиотека каталогизирует издание 1907 года как третье издание; библиографические источники приводят 1877, 1894 и 1907 годы.",
   "local_files": [
     "data/fulltexts/quran/koran_sab.txt",
     "data/fulltexts/quran/surahs.json"
@@ -11,5 +11,9 @@
   "source_sha256": "76eafe66f03f3e0809ad30f4662473a71a98bddb4bcefef849687ca307604488",
   "source_bytes": 842359,
   "surah_count": 114,
-  "validation": "All 114 sura headings found in order; every sura has non-empty text."
+  "validation": "All 114 sura headings found in order; every sura has non-empty text.",
+  "bibliography": [
+    "https://search.rsl.ru/ru/record/01003741071",
+    "https://kazpds.ru/wp-content/uploads/2026/03/ПС_339-2025_e-book-1.pdf"
+  ]
 }
