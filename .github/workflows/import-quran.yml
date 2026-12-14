@@ -39,5 +39,6 @@ jobs:
           git add data/fulltexts/quran
           if ! git diff --cached --quiet; then
             git commit -m "Import complete Sablukov Quran text"
-            git push
+            git pull --rebase origin main
+          git push
           fi
