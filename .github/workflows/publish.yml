@@ -1,0 +1,90 @@
+name: Daily sacred-text publications
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 9 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 12 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 14 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 16 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 18 * * *"
+      timezone: "Europe/Moscow"
+    - cron: "0 20 * * *"
+      timezone: "Europe/Moscow"
+  workflow_dispatch:
+    inputs:
+      book:
+        description: "Книга для ручной проверки"
+        required: true
+        type: choice
+        options:
+          - quran
+          - dhammapada
+          - bible
+          - bhagavad_gita
+          - tao_te_ching
+          - upanishads
+          - torah
+      action:
+        description: "Предпросмотр или настоящая публикация"
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - publish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and publish passage
+        env:
+          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: "@koran_bible_tora"
+          SCHEDULE_CRON: \${{ github.event.schedule }}
+          MANUAL_BOOK: \${{ inputs.book }}
+          MANUAL_ACTION: \${{ inputs.action }}
+          EVENT_NAME: \${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python publisher.py --cron "$SCHEDULE_CRON"
+          elif [ "$MANUAL_ACTION" = "publish" ]; then
+            python publisher.py --book "$MANUAL_BOOK"
+          else
+            python publisher.py --book "$MANUAL_BOOK" --dry-run
+          fi
+
+      - name: Save publication history
+        if: github.event_name == 'schedule' || inputs.action == 'publish'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update publication history"
+            git push
+          fi
