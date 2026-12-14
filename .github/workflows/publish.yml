@@ -63,12 +63,12 @@ jobs:
 
       - name: Validate and publish passage
         env:
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: "@koran_bible_tora"
-          SCHEDULE_CRON: \${{ github.event.schedule }}
-          MANUAL_BOOK: \${{ inputs.book }}
-          MANUAL_ACTION: \${{ inputs.action }}
-          EVENT_NAME: \${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          MANUAL_BOOK: ${{ inputs.book }}
+          MANUAL_ACTION: ${{ inputs.action }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
             python publisher.py --cron "$SCHEDULE_CRON"
