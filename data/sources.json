@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Полные тексты: Библия (66 книг), Тора (первые пять книг отдельно), Коран Саблукова (114 сур) и Дхаммапада (26 глав, 423 стиха) загружены. Импорт Бхагавад-гиты и Дао дэ цзина выполняется. Упанишады: требуется источник, допускающий коммерческое использование; найденный современный русский перевод NC-SA не подходит.",
+  "note": "Полные тексты: Библия (66 книг), Тора (первые пять книг отдельно), Коран Саблукова (114 сур), Бхагавад-гита (18 глав), Дхаммапада (26 глав / 423 стиха), Дао дэ цзин (81 глава) импортированы. Импорт 11 исторических английских текстов Упанишад выполняется; русский перевод для канала предстоит подготовить с соблюдением CC BY-SA.",
   "books": {
     "quran": {
       "title": "Коран",
@@ -38,12 +38,13 @@
     "bhagavad_gita": {
       "title": "Бхагавад-гита",
       "translation": "А. А. Петров, перевод с английского перевода Чарльза Уилкинса",
-      "edition": "Москва, Университетская типография Н. И. Новикова, 1788",
-      "source_url": "https://ru.wikisource.org/wiki/Багуат-Гета,_или_Беседы_Кришны_с_Аржуном_(Петров)/ДО",
-      "rights_status": "public_domain_historical_edition_candidate",
-      "rights_note": "Используется историческое издание 1788 года; проверка полноты и соответствия 18 глав ещё завершается. Не подменять его переводом Каменской и Манциарли 1914 года без проверки прав.",
+      "edition": "Дореволюционная публикация конца XVIII века; MyGita указывает 1785 год, каталоги также указывают 1788",
+      "source_url": "https://www.mygita.ru/book/24",
+      "rights_status": "public_domain_historical_translation",
+      "rights_note": "Импортированы все 18 глав исторического перевода. Сохранять атрибуцию А. А. Петрова и цифрового источника MyGita. Исходная страница содержит санскрит, транслитерацию и комментарии наряду с русским переводом; при подготовке цитат отделять русский текст.",
       "local_path": "data/fulltexts/bhagavad_gita/",
-      "import_status": "in_progress"
+      "import_status": "complete",
+      "chapter_count": 18
     },
     "dhammapada": {
       "title": "Дхаммапада",
@@ -62,20 +63,24 @@
       "translation": "Архимандрит Даниил (Дмитрий Сивиллов), перевод 1828 года",
       "edition": "Публикация 1915–1916; переводчик умер в 1877 году",
       "source_url": "https://daodejing.ru/ru/translations/sivillov",
-      "rights_status": "public_domain_translation_candidate",
-      "rights_note": "Исторический перевод Сивиллова; импортируются все 81 глава с отдельными ссылками на страницы. Сохранить атрибуцию переводчика и цифровой транскрипции.",
+      "rights_status": "public_domain_historical_translation",
+      "rights_note": "Импортированы все 81 главы русского перевода Сивиллова. Переводчик умер в 1877 году; исходный перевод XIX века находится в общественном достоянии. Сайт модернизировал орфографию и пунктуацию; сохранять атрибуцию переводчика и цифровой транскрипции.",
       "local_path": "data/fulltexts/tao_te_ching/",
-      "import_status": "in_progress"
+      "import_status": "complete",
+      "chapter_count": 81
     },
     "upanishads": {
       "title": "Упанишады",
-      "translation": "Сва́ми Парамананда (русский перевод на основе английского издания)",
-      "source_url": "https://arsvajrae.com/ru/sources/books/upanishads/",
-      "original_source_url": "https://www.gutenberg.org/ebooks/3283",
-      "rights_status": "CC_BY_NC_SA_4_0_noncommercial_only",
-      "rights_note": "Русский перевод Ars Vajrae указан под CC BY-NC-SA 4.0, коммерческое использование запрещено. Страница также предлагает оригинальный санскритский корпус GRETIL; лицензию конкретного корпуса нужно проверить отдельно. Для рекламной монетизации нужен совместимый перевод или собственный перевод с проверкой.",
-      "import_status": "source_found_not_imported"
+      "translation": "Исторические английские переводы Ф. Макса Мюллера",
+      "edition": "Sacred Books of the East, vol. I (1879) и vol. XV (1884), Clarendon Press",
+      "source_url": "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_1",
+      "additional_source_url": "https://en.wikisource.org/wiki/Sacred_Books_of_the_East/Volume_15",
+      "rights_status": "public_domain_original_translation_cc_by_sa_digital_transcription",
+      "rights_note": "Импортируется 11 текстов / разделов из исторических английских переводов. Оригинальные переводы XIX века находятся в общественном достоянии; цифровая транскрипция Wikisource распространяется по CC BY-SA. Коммерческое использование разрешено при атрибуции и распространении производных материалов на совместимых условиях. Русские цитаты нужно переводить самостоятельно и распространять по CC BY-SA.",
+      "local_path": "data/fulltexts/upanishads/",
+      "import_status": "in_progress",
+      "text_count": 11,
+      "language": "English source texts; original Russian translation for channel posts still to be prepared"
     }
-  },
-  "excluded": []
+  }
 }
