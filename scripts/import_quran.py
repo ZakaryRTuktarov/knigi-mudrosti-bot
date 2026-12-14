@@ -43,6 +43,13 @@ def decode(payload: bytes) -> str:
 def parse_surahs(text: str) -> list[dict]:
     heading = re.compile(r"^\s*##\s*Сура\s+(\d+)\s*(.*?)\s*$", re.IGNORECASE)
     matches = list(heading.finditer(text))
+    if not matches:
+        sample = repr(text[:1200])
+        sura_lines = [line[:240] for line in text.splitlines() if "сура" in line.lower()][:5]
+        raise RuntimeError(
+            "Не найдены заголовки сур. Начало ответа сервера: " + sample +
+            "; строки со словом «сура»: " + repr(sura_lines)
+        )
     numbers = [int(match.group(1)) for match in matches]
     expected = list(range(1, 115))
     if numbers != expected:
