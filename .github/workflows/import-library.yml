@@ -1,0 +1,38 @@
+name: Import Quran library
+
+on:
+  push:
+    paths:
+      - "scripts/import_quran.py"
+      - ".github/workflows/import-library.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-quran-text
+  cancel-in-progress: false
+
+jobs:
+  import-quran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download and validate all 114 surahs
+        run: python scripts/import_quran.py
+      - name: Commit downloaded corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fulltexts/quran
+          if ! git diff --cached --quiet; then
+            git commit -m "Import complete Sablukov Quran text"
+            git push
+          fi
