@@ -196,13 +196,13 @@ def main() -> int:
     manifest["texts"].append(import_wikisource_text("isha", 1, "Vâgasaneyi-samhitâ-upanishad", "Vajasaneyi Samhita / Isha Upanishad", 1879))
 
     volume_15_texts = [
-        ("katha", "Translation of the Katha-upanishad", "Katha Upanishad"),
-        ("mundaka", "Translation of the Mundaka-upanishad", "Mundaka Upanishad"),
-        ("taittiriya", "Translation of the Taittirîyaka-upanishad", "Taittiriya Upanishad"),
-        ("brihadaranyaka", "Translation of the Brihadâranyaka-upanishad", "Brihadaranyaka Upanishad"),
-        ("svetasvatara", "Translation of the Svetâsvatara-upanishad", "Svetasvatara Upanishad"),
-        ("prasna", "Translation of the Prasña-upanishad", "Prasna Upanishad"),
-        ("maitrayani", "Translation of the Maitrâyana-brâhamana-upanishad", "Maitrayaniya Brahmana Upanishad"),
+        ("katha", "Katha-upanishad", "Katha Upanishad"),
+        ("mundaka", "Mundaka-upanishad", "Mundaka Upanishad"),
+        ("taittiriya", "Taittirîyaka-upanishad", "Taittiriya Upanishad"),
+        ("brihadaranyaka", "Brihadâranyaka-upanishad", "Brihadaranyaka Upanishad"),
+        ("svetasvatara", "Svetâsvatara-upanishad", "Svetasvatara Upanishad"),
+        ("prasna", "Prasña-upanishad", "Prasna Upanishad"),
+        ("maitrayani", "Maitrâyana-brâhmana-upanishad", "Maitrayaniya Brahmana Upanishad"),
     ]
     for short_name, slug, display_name in volume_15_texts:
         manifest["texts"].append(import_wikisource_text(short_name, 15, slug, display_name, 1884))
