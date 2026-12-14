@@ -1,4 +1,5 @@
 import unittest
+from datetime import date
 
 import publisher
 
@@ -77,6 +78,74 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(publisher.resolve_schedule("0 6 * * *"), (6, "quran"))
         with self.assertRaises(RuntimeError):
             publisher.resolve_schedule("0 18 * * *")
+
+
+
+    def test_daily_plan_is_reproducible_and_rotates_book_order(self):
+        day = date(2026, 12, 15)
+        plan_a = publisher.build_daily_plan(day)
+        plan_b = publisher.build_daily_plan(day)
+        self.assertEqual(
+            [(item["book_id"], item["scheduled_at"]) for item in plan_a],
+            [(item["book_id"], item["scheduled_at"]) for item in plan_b],
+        )
+        next_day = publisher.build_daily_plan(date(2026, 12, 16))
+        self.assertNotEqual(plan_a[0]["book_id"], next_day[0]["book_id"])
+
+    def test_daily_plan_uses_six_distinct_moscow_hours_inside_window(self):
+        plan = publisher.build_daily_plan(date(2026, 12, 15))
+        hours = [item["scheduled_at"].hour for item in plan]
+        self.assertEqual(len(plan), 6)
+        self.assertEqual(len(set(hours)), 6)
+        self.assertTrue(all(8 <= hour <= 22 for hour in hours))
+        self.assertTrue(all(item["scheduled_at"].minute % 5 == 0 for item in plan))
+        self.assertTrue(all(item["scheduled_at"].tzinfo is publisher.TZ for item in plan))
+
+    def test_daily_theme_is_common_to_the_whole_day(self):
+        plan = publisher.build_daily_plan(date(2026, 12, 15))
+        self.assertEqual(len({item["theme_id"] for item in plan}), 1)
+        self.assertEqual(plan[0]["theme_id"], publisher.theme_for_day(date(2026, 12, 15))[0])
+
+    def test_daily_selection_requires_matching_theme(self):
+        passage = {
+            "id": "quran-test",
+            "reference": "Сура 1, аят 1",
+            "text": "Текст",
+            "translation": "Переводчик",
+            "source_url": "https://example.org",
+            "rights_note": "Подтверждённый источник",
+            "approved": True,
+            "themes": ["wisdom"],
+        }
+        data = {"quran": [passage]}
+        chosen = publisher.choose_passage("quran", data, {}, theme_id="wisdom")
+        self.assertEqual(chosen["id"], "quran-test")
+        with self.assertRaisesRegex(RuntimeError, "Нет утверждённых отрывков"):
+            publisher.choose_passage("quran", data, {}, theme_id="patience")
+
+    def test_due_slot_is_selected_once_in_time_order(self):
+        day = date(2026, 12, 15)
+        first = publisher.build_daily_plan(day)[0]
+        before = first["scheduled_at"].replace(hour=7, minute=55)
+        self.assertIsNone(publisher.next_due_publication(before, {}))
+        due = publisher.next_due_publication(first["scheduled_at"], {})
+        self.assertEqual(due["slot_key"], first["slot_key"])
+        state = {"published_slots": [first["slot_key"]]}
+        following = publisher.next_due_publication(first["scheduled_at"], state)
+        self.assertIsNone(following)
+
+    def test_theme_label_is_included_in_daily_message(self):
+        passage = {
+            "id": "test-1",
+            "reference": "Глава 1, строфа 1",
+            "text": "Тестовый текст",
+            "translation": "Тестовый перевод",
+            "source_url": "https://example.org/source",
+            "rights_note": "Тестовая заметка о правах",
+            "approved": True,
+        }
+        message = publisher.format_message("dhammapada", passage, theme_id="wisdom")
+        self.assertIn("Тема дня: Мудрость", message)
 
 
 if __name__ == "__main__":
