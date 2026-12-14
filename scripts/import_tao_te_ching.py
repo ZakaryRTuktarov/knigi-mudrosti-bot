@@ -86,7 +86,7 @@ def main():
     }
 
     for number in range(1, 82):
-        url = BASE + str(number)
+        url = BASE + f"{number:02d}"
         raw = get(url)
         html = raw.decode("utf-8", errors="replace")
         extractor = SivillovExtractor()
