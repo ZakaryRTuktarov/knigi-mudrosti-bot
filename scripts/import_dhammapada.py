@@ -54,14 +54,15 @@ class LinkParser(HTMLParser):
 
 
 def decode(payload: bytes) -> str:
-    for encoding in ("utf-8-sig", "koi8-r", "cp1251"):
-        try:
-            value = payload.decode(encoding)
-            if re.search(r"[А-Яа-яЁё]", value):
-                return value
-        except UnicodeDecodeError:
-            continue
-    raise RuntimeError("Не удалось определить кодировку TXT Дхаммапады")
+    # The center serves UTF-8 plain text. Do not accept Armenian or mojibake as Russian.
+    value = payload.decode("utf-8-sig")
+    russian_letters = len(re.findall(r"[А-Яа-яЁё]", value))
+    armenian_letters = len(re.findall(r"[\u0530-\u058F]", value))
+    if russian_letters < 100 or armenian_letters > russian_letters:
+        raise RuntimeError(
+            f"Выбран неверный языковой файл: русских букв {russian_letters}, армянских {armenian_letters}"
+        )
+    return value
 
 
 def main() -> int:
@@ -70,13 +71,15 @@ def main() -> int:
     parser.feed(page_bytes.decode("utf-8", errors="replace"))
     candidates = [
         link for link in parser.links
-        if link["href"] and ("txt" in link["label"].lower() or link["href"].lower().split("?")[0].endswith(".txt"))
+        if link["href"]
+        and "lang=ru" in link["href"].lower()
+        and ("txt" in link["label"].lower() or "dl=txt" in link["href"].lower()
+             or link["href"].lower().split("?")[0].endswith(".txt"))
     ]
     if not candidates:
-        raise RuntimeError(
-            "На странице Буддийского культурного центра не найдена TXT-ссылка. "
-            f"Доступные ссылки: {[(x['href'], x['label'][:100]) for x in parser.links[:50]]}"
-        )
+        # The download endpoint follows the same pattern as the observed Armenian
+        # download URL, but the language must match the Russian catalogue page.
+        candidates = [{"href": "https://buddhistcenterarmenia.com/dhammapada.php?lang=ru&dl=txt", "label": "Русский TXT"}]
     candidates.sort(key=lambda x: 1 if "txt" in x["label"].lower() else 0, reverse=True)
     text_url = urljoin(PAGE, candidates[0]["href"])
     payload = get(text_url)
