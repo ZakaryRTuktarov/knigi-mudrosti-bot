@@ -1,105 +1,88 @@
 {
   "title": "Багуат-гета, или Беседы Кришны с Аржуном",
-  "translation": "А. А. Петров, с английского перевода Чарльза Уилкинса",
-  "edition_date": "MyGita указывает 1785; библиографические каталоги также приводят 1788",
+  "translation": "Александр Андреевич Петров (1760–1793), с английского перевода Чарльза Уилкинса (1749–1836)",
+  "edition_date": "Русское издание Н. И. Новикова, Москва, 1788. Английское издание Уилкинса, с которого сделан перевод Петрова, вышло в 1785 году.",
   "source_page": "https://www.mygita.ru/book/24",
-  "rights_status": "public_domain_historical_translation_candidate",
-  "attribution": "А. А. Петров; цифровая транскрипция MyGita (mygita.ru).",
+  "bibliography_record": "https://nb.nlr.ru/opac-detail.pl?biblionumber=9665979",
+  "rights_status": "public_domain_historical_translation_under_russian_lifetime_plus_70_rule; verify digital transcription and editorial additions",
+  "attribution": "Александр Андреевич Петров; русское издание Н. И. Новикова, 1788; цифровая транскрипция MyGita (mygita.ru).",
   "source_sha256": "d3966d1d1b3bf896117faa6f0a8c736784c93dcc52066fc4b719240273a6c691",
   "source_bytes": 1290588,
   "chapter_count": 18,
   "chapters": [
     {
       "number": 1,
-      "file": "chapter-01.txt",
-      "characters": 17599
+      "file": "chapter-01.txt"
     },
     {
       "number": 2,
-      "file": "chapter-02.txt",
-      "characters": 28870
+      "file": "chapter-02.txt"
     },
     {
       "number": 3,
-      "file": "chapter-03.txt",
-      "characters": 16235
+      "file": "chapter-03.txt"
     },
     {
       "number": 4,
-      "file": "chapter-04.txt",
-      "characters": 15875
+      "file": "chapter-04.txt"
     },
     {
       "number": 5,
-      "file": "chapter-05.txt",
-      "characters": 11470
+      "file": "chapter-05.txt"
     },
     {
       "number": 6,
-      "file": "chapter-06.txt",
-      "characters": 17411
+      "file": "chapter-06.txt"
     },
     {
       "number": 7,
-      "file": "chapter-07.txt",
-      "characters": 10690
+      "file": "chapter-07.txt"
     },
     {
       "number": 8,
-      "file": "chapter-08.txt",
-      "characters": 12324
+      "file": "chapter-08.txt"
     },
     {
       "number": 9,
-      "file": "chapter-09.txt",
-      "characters": 13916
+      "file": "chapter-09.txt"
     },
     {
       "number": 10,
-      "file": "chapter-10.txt",
-      "characters": 20381
+      "file": "chapter-10.txt"
     },
     {
       "number": 11,
-      "file": "chapter-11.txt",
-      "characters": 24353
+      "file": "chapter-11.txt"
     },
     {
       "number": 12,
-      "file": "chapter-12.txt",
-      "characters": 7323
+      "file": "chapter-12.txt"
     },
     {
       "number": 13,
-      "file": "chapter-13.txt",
-      "characters": 14374
+      "file": "chapter-13.txt"
     },
     {
       "number": 14,
-      "file": "chapter-14.txt",
-      "characters": 9580
+      "file": "chapter-14.txt"
     },
     {
       "number": 15,
-      "file": "chapter-15.txt",
-      "characters": 8916
+      "file": "chapter-15.txt"
     },
     {
       "number": 16,
-      "file": "chapter-16.txt",
-      "characters": 8857
+      "file": "chapter-16.txt"
     },
     {
       "number": 17,
-      "file": "chapter-17.txt",
-      "characters": 10481
+      "file": "chapter-17.txt"
     },
     {
       "number": 18,
-      "file": "chapter-18.txt",
-      "characters": 33149
+      "file": "chapter-18.txt"
     }
   ],
-  "validation": "All 18 chapter headings found in order; each chapter has substantial Russian text.",
-  "caveat": "The scraped page includes Sanskrit, transliteration, verse numbers and explanatory notes alongside the Russian translation. Preserve these layers; excerpt extraction should isolate Russian prose carefully."
+  "validation": "All 18 chapter files present. The original scrape contains Russian text, Sanskrit/transliteration markers and explanatory notes; candidate extraction removes balanced brace-delimited notes but still requires editorial proofreading.",
+  "caveat": "National Library of Russia bibliographic catalogue identifies the Russian edition as 1788 and the translator as A. A. Petrov (1760–1793). MyGita's displayed 1785 date appears to refer to Wilkins's English edition, not the Russian Petrov edition."
 }
