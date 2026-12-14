@@ -1,0 +1,105 @@
+{
+  "title": "Багуат-гета, или Беседы Кришны с Аржуном",
+  "translation": "А. А. Петров, с английского перевода Чарльза Уилкинса",
+  "edition_date": "MyGita указывает 1785; библиографические каталоги также приводят 1788",
+  "source_page": "https://www.mygita.ru/book/24",
+  "rights_status": "public_domain_historical_translation_candidate",
+  "attribution": "А. А. Петров; цифровая транскрипция MyGita (mygita.ru).",
+  "source_sha256": "d3966d1d1b3bf896117faa6f0a8c736784c93dcc52066fc4b719240273a6c691",
+  "source_bytes": 1290588,
+  "chapter_count": 18,
+  "chapters": [
+    {
+      "number": 1,
+      "file": "chapter-01.txt",
+      "characters": 17599
+    },
+    {
+      "number": 2,
+      "file": "chapter-02.txt",
+      "characters": 28870
+    },
+    {
+      "number": 3,
+      "file": "chapter-03.txt",
+      "characters": 16235
+    },
+    {
+      "number": 4,
+      "file": "chapter-04.txt",
+      "characters": 15875
+    },
+    {
+      "number": 5,
+      "file": "chapter-05.txt",
+      "characters": 11470
+    },
+    {
+      "number": 6,
+      "file": "chapter-06.txt",
+      "characters": 17411
+    },
+    {
+      "number": 7,
+      "file": "chapter-07.txt",
+      "characters": 10690
+    },
+    {
+      "number": 8,
+      "file": "chapter-08.txt",
+      "characters": 12324
+    },
+    {
+      "number": 9,
+      "file": "chapter-09.txt",
+      "characters": 13916
+    },
+    {
+      "number": 10,
+      "file": "chapter-10.txt",
+      "characters": 20381
+    },
+    {
+      "number": 11,
+      "file": "chapter-11.txt",
+      "characters": 24353
+    },
+    {
+      "number": 12,
+      "file": "chapter-12.txt",
+      "characters": 7323
+    },
+    {
+      "number": 13,
+      "file": "chapter-13.txt",
+      "characters": 14374
+    },
+    {
+      "number": 14,
+      "file": "chapter-14.txt",
+      "characters": 9580
+    },
+    {
+      "number": 15,
+      "file": "chapter-15.txt",
+      "characters": 8916
+    },
+    {
+      "number": 16,
+      "file": "chapter-16.txt",
+      "characters": 8857
+    },
+    {
+      "number": 17,
+      "file": "chapter-17.txt",
+      "characters": 10481
+    },
+    {
+      "number": 18,
+      "file": "chapter-18.txt",
+      "characters": 33149
+    }
+  ],
+  "validation": "All 18 chapter headings found in order; each chapter has substantial Russian text.",
+  "caveat": "The scraped page includes Sanskrit, transliteration, verse numbers and explanatory notes alongside the Russian translation. Preserve these layers; excerpt extraction should isolate Russian prose carefully."
+}
