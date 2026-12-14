@@ -398,6 +398,57 @@ def build_candidates() -> dict[str, list[dict]]:
     }
 
 
+
+BOOK_NAMES = {
+    "quran": "Коран",
+    "dhammapada": "Дхаммапада",
+    "bible": "Библия",
+    "bhagavad_gita": "Бхагавад-гита",
+    "tao_te_ching": "Дао дэ цзин",
+    "torah": "Тора",
+}
+
+FLAG_LABELS = {
+    "source_contains_question_mark_artifacts": "В исходной транскрипции есть артефакт «? ?» — нужно сверить с оригиналом.",
+    "contains_braced_editorial_note": "В тексте есть пояснение в фигурных скобках.",
+    "check_excerpt_length": "Проверить длину фрагмента и контекст.",
+}
+
+
+def render_review_markdown(batch: dict[str, list[dict]]) -> str:
+    lines = [
+        "# Подборка отрывков для ручной проверки",
+        "",
+        "> Все приведённые ниже фрагменты — черновики. Ни один не утверждён для публикации. "
+        "Проверить точность, границы, контекст, ссылку и права.",
+        "",
+    ]
+    for book_id, entries in batch.items():
+        lines.extend([f"## {BOOK_NAMES.get(book_id, book_id)}", ""])
+        for number, entry in enumerate(entries, 1):
+            lines.extend([
+                f"### {number}. {entry['reference']}",
+                "",
+                f"- ID: {entry['id']}",
+                f"- Перевод: {entry['translation']}",
+                f"- Источник: {entry['source_url']}",
+                f"- Предварительная заметка о правах: {entry['rights_note']}",
+                "- Статус: approved: false",
+            ])
+            flags = entry.get("review_flags", [])
+            if flags:
+                lines.append("- Предупреждения:")
+                for flag in flags:
+                    lines.append(f"  - {FLAG_LABELS.get(flag, flag)}")
+            else:
+                lines.append("- Автоматических предупреждений нет; ручная сверка всё равно обязательна.")
+            lines.append("")
+            for paragraph in entry["text"].splitlines():
+                lines.append("> " + paragraph)
+            lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Собрать черновики отрывков из полных текстов")
     parser.add_argument("--output", type=Path, default=OUTPUT)
@@ -428,10 +479,15 @@ def main() -> int:
         json.dumps(review_batch, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    markdown_path = ROOT / "docs" / "review-batch.md"
+    markdown_path.parent.mkdir(parents=True, exist_ok=True)
+    markdown_path.write_text(render_review_markdown(review_batch), encoding="utf-8")
 
     print(f"Записано: {args.output}")
     print(f"Подготовлена очередь ручной проверки: {batch_path}")
+    print(f"Подготовлен Markdown-обзор: {markdown_path}")
     print("Ни один отрывок не одобрен и не отправлен в Telegram.")
+
     return 0
 
 
