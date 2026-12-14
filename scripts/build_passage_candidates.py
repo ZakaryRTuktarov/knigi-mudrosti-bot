@@ -335,7 +335,20 @@ def parse_gita() -> list[dict]:
 
 def split_sentences(text: str) -> list[str]:
     text = clean_text(text.replace("\n", " "))
-    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    # Protect common Russian abbreviations so their dots are not treated as ends.
+    abbreviations = (
+        r"\bт\.\s*е\.",
+        r"\bт\.\s*к\.",
+        r"\bи\s+т\.\s*д\.",
+        r"\bи\s+т\.\s*п\.",
+        r"\bт\.\s*н\.",
+        r"\bт\.\s*о\.",
+    )
+    sentinel = "\uE000"
+    for pattern in abbreviations:
+        text = re.sub(pattern, lambda match: match.group(0).replace(".", sentinel), text, flags=re.IGNORECASE)
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    return [part.replace(sentinel, ".").strip() for part in parts if part.strip()]
 
 
 def parse_tao() -> list[dict]:
