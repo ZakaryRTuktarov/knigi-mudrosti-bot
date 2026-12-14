@@ -4,6 +4,7 @@ from scripts.build_passage_candidates import (
     clean_text,
     make_candidate,
     pack_numbered_records,
+    evenly_spaced,
     parse_gita_verse_records,
     strip_braced_notes,
 )
