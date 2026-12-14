@@ -88,9 +88,9 @@ def make_candidate(
 ) -> dict:
     cleaned = clean_text(text)
     flags = []
-    if re.search(r"\\?\\s*\\?", cleaned):
+    if re.search(r"\?\s*\?", cleaned):
         flags.append("source_contains_question_mark_artifacts")
-    if re.search(r"\\{[^{}]*\\}", cleaned):
+    if re.search(r"\{[^{}]*\}", cleaned):
         flags.append("contains_braced_editorial_note")
     if len(cleaned) > 900:
         flags.append("check_excerpt_length")
@@ -404,7 +404,20 @@ def main() -> int:
         json.dumps(candidates, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    review_batch = {}
+    for book_id, entries in candidates.items():
+        clean_entries = [entry for entry in entries if not entry.get("review_flags")]
+        flagged_entries = [entry for entry in entries if entry.get("review_flags")]
+        review_batch[book_id] = evenly_spaced(clean_entries + flagged_entries, 15)
+    batch_path = args.output.with_name("passage_review_batch.json")
+    batch_path.write_text(
+        json.dumps(review_batch, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     print(f"Записано: {args.output}")
+    print(f"Подготовлена очередь ручной проверки: {batch_path}")
     print("Ни один отрывок не одобрен и не отправлен в Telegram.")
     return 0
 
