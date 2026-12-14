@@ -196,12 +196,58 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False) -> int:
     return 0
 
 
+
+def check_telegram_access() -> int:
+    """Verify bot token and channel posting rights without sending a message."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    channel_id = os.environ.get("TELEGRAM_CHANNEL_ID", CHANNEL_ID).strip()
+    if not token:
+        raise RuntimeError("Не задан GitHub Actions secret TELEGRAM_BOT_TOKEN")
+
+    def api(method: str, payload: dict | None = None) -> dict:
+        url = f"https://api.telegram.org/bot{token}/{method}"
+        body = json.dumps(payload or {}).encode("utf-8")
+        request = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"Telegram API {method}: HTTP {exc.code}: {detail}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"Не удалось связаться с Telegram ({method}): {exc}") from exc
+        if not result.get("ok"):
+            raise RuntimeError(f"Telegram API {method} вернул ошибку: {result}")
+        return result["result"]
+
+    me = api("getMe")
+    member = api("getChatMember", {"chat_id": channel_id, "user_id": me["id"]})
+    status = member.get("status")
+    can_post = member.get("can_post_messages", status == "creator")
+    if status not in ("administrator", "creator") or not can_post:
+        raise RuntimeError(
+            f"Бот @{me.get('username', 'unknown')} найден, но не имеет права публикации "
+            f"в {channel_id}. Статус: {status}; can_post_messages: {can_post}"
+        )
+    print(
+        f"Доступ подтверждён: @{me.get('username')} — {status}, "
+        f"право публикации в {channel_id} есть. Токен не выводился."
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Публикатор канала «Книги мудрости»")
     parser.add_argument("--dry-run", action="store_true", help="Показать публикацию, не отправляя её")
+    parser.add_argument("--check-access", action="store_true", help="Проверить токен и права бота без публикации")
     parser.add_argument("--book", choices=sorted(BOOKS), help="Книга для ручного запуска")
     parser.add_argument("--cron", help="Точное выражение cron из события GitHub Actions")
     args = parser.parse_args()
+
+    if args.check_access:
+        return check_telegram_access()
 
     now = datetime.now(TZ)
     if args.cron:
