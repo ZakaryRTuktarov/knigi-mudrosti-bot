@@ -157,6 +157,31 @@ def pack_numbered_records(records: list[dict], max_chars: int = MAX_CHARS) -> li
     return output
 
 
+
+def append_quran_record(
+    records: list[dict],
+    sura_number: int,
+    sura_name: str,
+    verse_number: int,
+    text: str,
+) -> None:
+    """Merge source lines carrying the same canonical ayah number."""
+    if (
+        records
+        and records[-1]["chapter"] == sura_number
+        and records[-1]["number"] == verse_number
+    ):
+        records[-1]["text"] = (records[-1]["text"] + " " + text).strip()
+        return
+    records.append({
+        "chapter": sura_number,
+        "chapter_label": f"Сура {sura_number} «{sura_name}»",
+        "reference_mode": "sura",
+        "number": verse_number,
+        "text": text,
+    })
+
+
 def parse_quran() -> list[dict]:
     source = FULLTEXTS / "quran" / "koran_sab.txt"
     raw = source.read_text(encoding="utf-8")
@@ -179,13 +204,7 @@ def parse_quran() -> list[dict]:
                 number = int(verse.group(3))
             text = clean_text(strip_braced_notes(verse.group(5)))
             if text:
-                records.append({
-                    "chapter": current_sura,
-                    "chapter_label": f"Сура {current_sura} «{current_name}»",
-                    "reference_mode": "sura",
-                    "number": number,
-                    "text": text,
-                })
+                append_quran_record(records, current_sura, current_name, number, text)
     grouped = pack_numbered_records(records, 500)
     return [
         make_candidate(
