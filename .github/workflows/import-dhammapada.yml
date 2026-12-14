@@ -34,5 +34,6 @@ jobs:
           git add data/fulltexts/dhammapada
           if ! git diff --cached --quiet; then
             git commit -m "Import complete Russian Dhammapada CC0 text"
-            git push
+            git pull --rebase origin main
+          git push
           fi
