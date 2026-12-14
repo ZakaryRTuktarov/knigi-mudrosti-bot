@@ -7,6 +7,7 @@ from scripts.build_passage_candidates import (
     evenly_spaced,
     parse_gita_verse_records,
     strip_braced_notes,
+    split_sentences,
 )
 
 
@@ -62,6 +63,11 @@ class CandidateGeneratorTests(unittest.TestCase):
         values = [{"id": str(i)} for i in range(100)]
         selected = evenly_spaced(values, 4)
         self.assertEqual([item["id"] for item in selected], ["0", "33", "66", "99"])
+
+    def test_sentence_splitter_preserves_russian_abbreviations(self):
+        parts = split_sentences("Фраза с пояснением (т. е. пример) продолжается. Следующая фраза.")
+        self.assertEqual(len(parts), 2)
+        self.assertIn("(т. е. пример)", parts[0])
 
 
 if __name__ == "__main__":
