@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "note": "Source registry only. Full text files have not yet been imported. Do not enable publication until each book has a complete, verified text file and parser tests pass.",
+  "books": {
+    "quran": {
+      "title": "Коран",
+      "translation": "Г. С. Саблуков",
+      "edition": "Казань, 1907 (3-е издание; перевод впервые издан в XIX веке)",
+      "source_url": "https://arsvajrae.com/ru/sources/books/quran-sablukov-1878-ru/",
+      "rights_status": "public_domain_claimed_by_source",
+      "rights_note": "Источник указывает общественное достояние для перевода Саблукова. Проверить конкретный файл и корректность атрибуции перед импортом."
+    },
+    "bible": {
+      "title": "Библия",
+      "translation": "Синодальный перевод",
+      "source_url": "https://only.bible/ru/downloads/rst-dc/",
+      "data_repository": "https://github.com/onlydotbible/rst",
+      "rights_status": "public_domain_claimed_by_source",
+      "rights_note": "Репозиторий onlydotbible/rst заявляет Public Domain для исходного текста; использовать соответствующую редакцию и сохранить атрибуцию источника."
+    },
+    "torah": {
+      "title": "Тора (Пятикнижие)",
+      "translation": "Синодальный перевод, первые пять книг Ветхого Завета",
+      "source_url": "https://only.bible/ru/downloads/rst-dc/",
+      "rights_status": "same_source_as_bible",
+      "rights_note": "Отдельная публикационная рубрика; текст извлекается из пяти первых книг Библии, не дублируется как отдельный независимый перевод."
+    },
+    "bhagavad_gita": {
+      "title": "Бхагавад-гита",
+      "translation": "А. А. Каменская и И. В. Манциарли",
+      "edition": "Вестник теософии, 1914",
+      "source_url": "https://rusneb.ru/catalog/000199_000009_004464084/",
+      "alternate_full_text_url": "https://bhagavadgita.ru/bg_kamenskaya_manziarli.htm",
+      "rights_status": "historical_edition_candidate",
+      "rights_note": "Издание 1914 года найдено в НЭБ/РГБ. Проверить статус прав на перевод и редакционные элементы по применимому праву до публичной коммерческой раздачи."
+    },
+    "dhammapada": {
+      "title": "Дхаммапада",
+      "translation": "Буддийский культурный центр; с английского перевода Бхиккху Суджато",
+      "edition": "2026",
+      "source_url": "https://buddhistcenterarmenia.com/library.php?lang=ru",
+      "rights_status": "CC0_claimed_by_source",
+      "rights_note": "Страница источника прямо указывает CC0 для русского текста и предлагает TXT."
+    },
+    "tao_te_ching": {
+      "title": "Дао дэ цзин",
+      "translation": "Русский перевод Ars Vajrae",
+      "source_url": "https://arsvajrae.com/ru/sources/books/dao-de-jing/",
+      "rights_status": "CC_BY_4_0_claimed_by_source",
+      "rights_note": "Страница источника указывает CC BY 4.0 для перевода; при распространении сохранить атрибуцию и ссылку на лицензию."
+    }
+  },
+  "excluded": [
+    "upanishads"
+  ]
+}
