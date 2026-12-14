@@ -1,96 +1,106 @@
 #!/usr/bin/env python3
-"""Import the complete 1788 Russian Petrov Bhagavad Gita from Wikisource."""
+"""Import the complete old Russian Petrov Bhagavad Gita transcription."""
 from __future__ import annotations
 
 import hashlib
 import json
 import re
-import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
-PAGE_TITLE = "Багуат-Гета, или Беседы Кришны с Аржуном (Петров)/ДО"
-SOURCE_PAGE = "https://ru.wikisource.org/wiki/" + urllib.parse.quote(PAGE_TITLE.replace(" ", "_"))
-RAW_URL = "https://ru.wikisource.org/w/index.php?" + urllib.parse.urlencode({
-    "title": PAGE_TITLE,
-    "action": "raw",
-})
+SOURCE_URL = "https://www.mygita.ru/book/24"
 OUT = Path("data/fulltexts/bhagavad_gita")
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"]
 
 
-def download(url: str) -> bytes:
+def get(url: str) -> bytes:
     request = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; SacredTextsLibrary/1.0)",
-            "Accept": "text/plain,text/*,*/*;q=0.8",
-        },
+        headers={"User-Agent": "Mozilla/5.0 (compatible; SacredTextsLibrary/1.0)", "Accept": "text/html,*/*"},
     )
     with urllib.request.urlopen(request, timeout=90) as response:
         return response.read()
 
 
-def normalize_wikitext(source: str) -> str:
-    text = source.replace("\r\n", "\n").replace("\r", "\n")
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    text = re.sub(r"<ref[^>]*>.*?</ref>", "", text, flags=re.S | re.I)
-    text = re.sub(r"<ref[^>]*/\s*>", "", text, flags=re.I)
-    text = re.sub(r"\[\[(?:[^\]|]+\|)?([^\]]+)\]\]", r"\1", text)
-    text = re.sub(r"\[https?://[^ ]+ ([^\]]+)\]", r"\1", text)
-    text = re.sub(r"\[https?://[^\]]+\]", "", text)
-    text = re.sub(r"\{\{[^{}]*\}\}", "", text)
-    text = re.sub(r"</?[^>]+>", "", text)
-    text = text.replace("'''", "").replace("''", "")
-    text = re.sub(r"^\s*={2,}\s*(.*?)\s*={2,}\s*$", r"\1", text, flags=re.M)
-    text = re.sub(r"^\s*\{\{.*$", "", text, flags=re.M)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
+class PageText(HTMLParser):
+    BLOCKS = {"p", "div", "br", "h1", "h2", "h3", "h4", "li", "section", "article"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style", "svg", "nav", "footer", "header"}:
+            self.skip_depth += 1
+        elif self.skip_depth == 0 and tag in self.BLOCKS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "svg", "nav", "footer", "header"} and self.skip_depth:
+            self.skip_depth -= 1
+        elif self.skip_depth == 0 and tag in self.BLOCKS:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if self.skip_depth == 0:
+            self.parts.append(data)
+
+    def result(self):
+        lines = []
+        for value in "".join(self.parts).splitlines():
+            value = re.sub(r"[ \t\xa0]+", " ", value).strip()
+            if value:
+                lines.append(value)
+        return "\n".join(lines)
 
 
-def main() -> int:
-    payload = download(RAW_URL)
-    raw = payload.decode("utf-8-sig")
-    if len(raw) < 50_000 or "Петров" not in raw:
-        raise RuntimeError(f"Wikisource raw export слишком короткий или неожиданный: {len(raw)} chars; {raw[:500]!r}")
+def main():
+    payload = get(SOURCE_URL)
+    html = payload.decode("utf-8", errors="replace")
+    parser = PageText()
+    parser.feed(html)
+    text = parser.result()
 
-    text = normalize_wikitext(raw)
-    roman_pattern = "XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I"
-    marker = re.compile(r"(?im)БЕС[ѢЕ]ДА\s+(" + roman_pattern + r")(?=\s|\.)")
-    matches = list(marker.finditer(text))
-    found = [m.group(1).upper() for m in matches]
-    if found != ROMAN:
-        raise RuntimeError(f"Проверка полноты: ожидались 18 бесед I–XVIII строго по порядку; найдено {found}")
+    chapter_re = re.compile(r"(?im)^\s*Глава\s+(\d{1,2})\b")
+    matches = list(chapter_re.finditer(text))
+    numbers = [int(m.group(1)) for m in matches]
+    if numbers != list(range(1, 19)):
+        raise RuntimeError(
+            f"Проверка целостности Бхагавад-гиты: ожидались 18 глав в порядке 1–18; "
+            f"найдены {numbers}. Начало страницы: {text[:1200]!r}"
+        )
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "source.wiki.txt").write_text(raw, encoding="utf-8")
+    (OUT / "source.html").write_bytes(payload)
     (OUT / "text.txt").write_text(text + "\n", encoding="utf-8")
+
     chapters = []
-    for i, match in enumerate(matches):
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-        chapter_text = text[match.end():end].strip()
-        if len(chapter_text) < 500:
-            raise RuntimeError(f"Беседа {i+1} слишком короткая: {len(chapter_text)} chars")
-        filename = f"chapter-{i+1:02d}.txt"
-        (OUT / filename).write_text(chapter_text + "\n", encoding="utf-8")
-        chapters.append({"number": i+1, "roman": ROMAN[i], "file": filename, "characters": len(chapter_text)})
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        body = text[match.start():end].strip()
+        if len(body) < 500 or not re.search(r"[А-Яа-яЁёѢѣІі]", body):
+            raise RuntimeError(f"Глава {index+1} выглядит неполной или не русской: {len(body)} знаков")
+        filename = f"chapter-{index+1:02d}.txt"
+        (OUT / filename).write_text(body + "\n", encoding="utf-8")
+        chapters.append({"number": index+1, "file": filename, "characters": len(body)})
 
     manifest = {
-        "title": "Багуат-Гета, или Беседы Кришны с Аржуном",
-        "translation": "Александр Андреевич Петров, перевод с английского перевода Чарльза Уилкинса",
-        "edition": "Москва, Университетская типография Н. И. Новикова, 1788",
-        "source_page": SOURCE_PAGE,
-        "source_raw_url": RAW_URL,
-        "rights_status": "public_domain_historical_edition",
-        "attribution": "А. А. Петров, 1788; цифровая транскрипция — Викитека; оригинальное издание — типография Н. И. Новикова.",
+        "title": "Багуат-гета, или Беседы Кришны с Аржуном",
+        "translation": "А. А. Петров, с английского перевода Чарльза Уилкинса",
+        "edition_date": "MyGita указывает 1785; библиографические каталоги также приводят 1788",
+        "source_page": SOURCE_URL,
+        "rights_status": "public_domain_historical_translation_candidate",
+        "attribution": "А. А. Петров; цифровая транскрипция MyGita (mygita.ru).",
         "source_sha256": hashlib.sha256(payload).hexdigest(),
         "source_bytes": len(payload),
         "chapter_count": 18,
         "chapters": chapters,
-        "validation": "Exactly 18 chapter headings I–XVIII, ordered; non-empty text for every chapter.",
+        "validation": "All 18 chapter headings found in order; each chapter has substantial Russian text.",
+        "caveat": "The scraped page includes Sanskrit, transliteration, verse numbers and explanatory notes alongside the Russian translation. Preserve these layers; excerpt extraction should isolate Russian prose carefully.",
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Бхагавад-гита Петрова: загружено 18 бесед, {sum(x['characters'] for x in chapters)} знаков.")
+    print(f"Бхагавад-гита Петрова загружена: 18 глав, {sum(x['characters'] for x in chapters)} знаков; {SOURCE_URL}")
     return 0
 
 
