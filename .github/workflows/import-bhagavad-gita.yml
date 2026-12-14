@@ -34,5 +34,6 @@ jobs:
           git add data/fulltexts/bhagavad_gita
           if ! git diff --cached --quiet; then
             git commit -m "Import complete 1788 Petrov Bhagavad Gita"
-            git push
+            git pull --rebase origin main
+          git push
           fi
