@@ -212,9 +212,6 @@ def format_message(book_id: str, passage: dict, theme_id: str | None = None) -> 
     parts.extend([
         passage["reference"],
         passage["text"],
-        f"Перевод: {passage['translation']}",
-        f"Источник: {passage['source_url']}",
-        book["tags"],
     ])
     message = "\n\n".join(parts)
     if len(message) > 4096:
