@@ -1,0 +1,75 @@
+name: Full-text scripture archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Раздел архива"
+        required: true
+        default: dhammapada
+        type: choice
+        options:
+          - all
+          - quran
+          - dhammapada
+          - bible
+          - bhagavad_gita
+          - tao_te_ching
+      action:
+        description: "Действие"
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - validate_access
+          - publish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scripture-archive-publication
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Preview archive, validate access, or publish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ARCHIVE_CHANNEL_ID: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_ID }}
+          TELEGRAM_ARCHIVE_CHANNEL_USERNAME: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_USERNAME }}
+          ARCHIVE_SCOPE: ${{ inputs.scope }}
+          ARCHIVE_ACTION: ${{ inputs.action }}
+        run: |
+          if [ "$ARCHIVE_ACTION" = "validate_access" ]; then
+            python archive_publisher.py --check-access
+          elif [ "$ARCHIVE_ACTION" = "publish" ]; then
+            python archive_publisher.py --publish --scope "$ARCHIVE_SCOPE"
+          else
+            python archive_publisher.py --preview --scope "$ARCHIVE_SCOPE"
+          fi
+
+      - name: Save archive message map
+        if: always() && inputs.action == 'publish'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/archive_message_map.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update full-text archive publication map"
+            git push
+          fi
