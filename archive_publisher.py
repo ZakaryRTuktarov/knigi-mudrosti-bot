@@ -125,8 +125,19 @@ def telegram_length(value: str) -> int:
 
 
 def clean_markup(value: str) -> str:
-    value = re.sub(r"<[^>]*>", "", value)
-    return html.unescape(value).replace("\r", "").strip()
+    value = html.unescape(re.sub(r"<[^>]*>", "", value)).replace("\r", "")
+    # Historical Gita transcriptions include brace-delimited editorial notes.
+    # Remove balanced notes, including nested braces, from the translated text.
+    result = []
+    depth = 0
+    for character in value:
+        if character == "{":
+            depth += 1
+        elif character == "}" and depth:
+            depth -= 1
+        elif depth == 0:
+            result.append(character)
+    return "".join(result).strip()
 
 
 def wrap_long_line(line: str, limit: int) -> list[str]:
@@ -162,20 +173,38 @@ def wrap_long_line(line: str, limit: int) -> list[str]:
 
 
 def split_body(body: str, limit: int = CHUNK_LIMIT) -> list[str]:
-    """Split on existing line boundaries; only wrap a single oversized line as a fallback."""
+    """Split at paragraph/verse boundaries first; preserve multi-line stanzas when possible."""
+    fragments: list[str] = []
+    for paragraph in re.split(r"\n\s*\n", body.strip()):
+        paragraph = paragraph.strip()
+        if not paragraph:
+            continue
+        if telegram_length(paragraph) <= limit:
+            fragments.append(paragraph)
+            continue
+        current_paragraph = ""
+        for line in paragraph.splitlines():
+            for piece in wrap_long_line(line, limit):
+                candidate = f"{current_paragraph}\n{piece}" if current_paragraph else piece
+                if current_paragraph and telegram_length(candidate) > limit:
+                    fragments.append(current_paragraph)
+                    current_paragraph = piece
+                else:
+                    current_paragraph = candidate
+        if current_paragraph:
+            fragments.append(current_paragraph)
+
     chunks: list[str] = []
     current = ""
-    for line in body.splitlines():
-        pieces = wrap_long_line(line, limit)
-        for piece in pieces:
-            candidate = f"{current}\n{piece}" if current else piece
-            if current and telegram_length(candidate) > limit:
-                chunks.append(current.strip())
-                current = piece
-            else:
-                current = candidate
-    if current.strip():
-        chunks.append(current.strip())
+    for fragment in fragments:
+        candidate = f"{current}\n\n{fragment}" if current else fragment
+        if current and telegram_length(candidate) > limit:
+            chunks.append(current)
+            current = fragment
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
     return chunks or [""]
 
 
