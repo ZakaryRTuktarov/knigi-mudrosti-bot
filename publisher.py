@@ -309,11 +309,11 @@ def preview_daily(day: date | None = None) -> int:
             item["book_id"], passages, state, theme_id=item["theme_id"]
         )
         print(
-            f"\\n===== {item['scheduled_at']:%Y-%m-%d %H:%M %Z} / "
-            f"{BOOKS[item['book_id']]['name']} =====\\n"
+            f"\n===== {item['scheduled_at']:%Y-%m-%d %H:%M %Z} / "
+            f"{BOOKS[item['book_id']]['name']} =====\n"
         )
         print(format_message(item["book_id"], passage, theme_id=item["theme_id"]))
-    print("\\nПредпросмотр завершён. Ничего не отправлено в Telegram.")
+    print("\nПредпросмотр завершён. Ничего не отправлено в Telegram.")
     return 0
 
 
