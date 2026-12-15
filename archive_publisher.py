@@ -329,7 +329,8 @@ def build_gita_items() -> list[dict]:
         markers = list(re.finditer(r"\|\|(\d+)-(\d+)\|\|", raw))
         if not markers:
             raise RuntimeError(f"Не найдены маркеры стихов Бхагавад-гиты: {path.name}")
-        verses = []
+        translated: dict[int, list[str]] = {}
+        verse_numbers = sorted({int(marker.group(2)) for marker in markers})
         for index, marker in enumerate(markers):
             end = markers[index + 1].start() if index + 1 < len(markers) else len(raw)
             segment = raw[marker.end():end]
@@ -341,9 +342,20 @@ def build_gita_items() -> list[dict]:
             russian = [line for line in russian if line]
             if russian:
                 verse_number = int(marker.group(2))
+                translated.setdefault(verse_number, []).extend(russian)
+
+        verses = []
+        for verse_number in verse_numbers:
+            russian = translated.get(verse_number, [])
+            if russian:
                 verses.append(f"{verse_number}. " + "\n".join(russian))
+            else:
+                verses.append(
+                    f"{verse_number}. [Русский текст стиха отсутствует "
+                    "в исходной цифровой транскрипции.]"
+                )
         if not verses:
-            raise RuntimeError(f"Не извлечён русский текст главы Бхагавад-гиты {chapter}")
+            raise RuntimeError(f"Не извлечён текст главы Бхагавад-гиты {chapter}")
         title_lines = raw[:markers[0].start()].splitlines()
         subtitle = title_lines[1].strip() if len(title_lines) > 1 else ""
         title = f"Глава {chapter}" + (f". {subtitle}" if subtitle else "")
