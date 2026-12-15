@@ -504,12 +504,15 @@ def publish_item(item: dict, map_data: dict, channel_id: str, username: str) -> 
 
 
 def all_items_complete(map_data: dict) -> bool:
+    """True when every currently rights-approved archive section is published."""
     entries = map_data.get("entries", {})
     for book_id in BOOK_ORDER:
+        if book_id not in ARCHIVE_APPROVED_BOOKS:
+            continue
         for item in build_book_items(book_id):
             if not entries.get(item["key"], {}).get("complete"):
                 return False
-    return True
+    return bool(ARCHIVE_APPROVED_BOOKS)
 
 
 def publish_index(map_data: dict, channel_id: str, username: str) -> None:
