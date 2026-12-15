@@ -18,7 +18,7 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(publisher.SCHEDULE_CRONS, expected)
         self.assertNotIn("upanishads", publisher.BOOKS)
 
-    def test_message_has_book_reference_translation_and_source(self):
+    def test_message_contains_only_editorial_post_content(self):
         passage = {
             "id": "test-1",
             "reference": "Глава 1, стих 1",
@@ -29,8 +29,10 @@ class PublisherTests(unittest.TestCase):
             "approved": True,
         }
         message = publisher.format_message("quran", passage)
-        for expected in ("КОРАН", "Глава 1, стих 1", "Тестовый перевод", "https://example.org/source", "#Коран"):
+        for expected in ("КОРАН", "Глава 1, стих 1", "Тестовый текст"):
             self.assertIn(expected, message)
+        for unwanted in ("Перевод:", "Источник:", "Тестовый перевод", "https://example.org/source", "#Коран"):
+            self.assertNotIn(unwanted, message)
 
     def test_empty_library_is_rejected(self):
         empty = {book_id: [] for book_id in publisher.BOOKS}
