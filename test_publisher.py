@@ -37,6 +37,23 @@ class PublisherTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "пока не готова"):
             publisher.validate_passages(empty)
 
+    def test_validation_rejects_fewer_than_fifteen_approved_passages(self):
+        data = {book_id: [] for book_id in publisher.BOOKS}
+        data["quran"] = [
+            {
+                "id": f"quran-{n}",
+                "reference": "Сура 1, аят 1",
+                "text": "Текст",
+                "translation": "Г. С. Саблуков",
+                "source_url": "https://lib.ru/RELIGION/ISLAM/koran_sab.txt",
+                "rights_note": "Общественное достояние по отметке Lib.ru",
+                "approved": True,
+            }
+            for n in range(14)
+        ]
+        with self.assertRaisesRegex(RuntimeError, "нужно минимум 15"):
+            publisher.validate_passages(data, book_ids=["quran"])
+
     def test_validation_accepts_complete_records_and_rejects_non_https_url(self):
         data = {book_id: [] for book_id in publisher.BOOKS}
         for book_id in publisher.BOOKS:
