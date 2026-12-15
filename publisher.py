@@ -20,7 +20,7 @@ TZ = ZoneInfo("Europe/Moscow")
 CHANNEL_ID = "@koran_bible_tora"
 HISTORY_LIMIT = 7
 MIN_PASSAGES_PER_THEME = 2
-MIN_PASSAGES_PER_BOOK = HISTORY_LIMIT + 1
+MIN_PASSAGES_PER_BOOK = 15
 
 SCHEDULE_CRONS = {
     "0 6 * * *": (6, "quran"),
