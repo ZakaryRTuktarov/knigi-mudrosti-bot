@@ -6,7 +6,7 @@ on:
       scope:
         description: "Раздел архива"
         required: true
-        default: dhammapada
+        default: all
         type: choice
         options:
           - all
