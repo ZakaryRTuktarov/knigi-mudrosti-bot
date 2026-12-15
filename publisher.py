@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -13,9 +14,12 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from archive_publisher import archive_key_for_passage
+
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "passages.json"
 STATE_PATH = ROOT / "data" / "state.json"
+ARCHIVE_MAP_PATH = ROOT / "data" / "archive_message_map.json"
 TZ = ZoneInfo("Europe/Moscow")
 CHANNEL_ID = "@koran_bible_tora"
 HISTORY_LIMIT = 7
@@ -219,19 +223,46 @@ def format_message(book_id: str, passage: dict, theme_id: str | None = None) -> 
     return message
 
 
-def send_telegram(message: str) -> int:
+def archive_reply_markup(book_id: str, passage: dict) -> dict | None:
+    """Return a direct link to the corresponding full-text chapter when available."""
+    username = os.environ.get("TELEGRAM_ARCHIVE_CHANNEL_USERNAME", "").strip().lstrip("@")
+    if not username or not ARCHIVE_MAP_PATH.exists():
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_]{5,32}", username):
+        raise RuntimeError("Некорректный TELEGRAM_ARCHIVE_CHANNEL_USERNAME")
+    archive_map = read_json(ARCHIVE_MAP_PATH, {})
+    mapped_username = str(archive_map.get("channel_username", "")).strip().lstrip("@")
+    if mapped_username and mapped_username.lower() != username.lower():
+        raise RuntimeError(
+            f"Карта архива относится к @{mapped_username}, а переменная указывает @{username}"
+        )
+    key = archive_key_for_passage(book_id, passage.get("reference", ""))
+    if not key:
+        return None
+    entry = archive_map.get("entries", {}).get(key, {})
+    message_ids = entry.get("message_ids", [])
+    if not entry.get("complete") or not message_ids:
+        return None
+    url = f"https://t.me/{username}/{int(message_ids[0])}"
+    return {"inline_keyboard": [[{"text": "Перейти к писанию", "url": url}]]}
+
+
+def send_telegram(message: str, reply_markup: dict | None = None) -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     channel_id = os.environ.get("TELEGRAM_CHANNEL_ID", CHANNEL_ID).strip()
     if not token:
         raise RuntimeError("Не задан GitHub Actions secret TELEGRAM_BOT_TOKEN")
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = json.dumps({
+    payload = {
         "chat_id": channel_id,
         "text": message,
         "disable_notification": True,
         "link_preview_options": {"is_disabled": True},
-    }).encode("utf-8")
+    }
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
         url, data=body, headers={"Content-Type": "application/json"}, method="POST"
     )
@@ -281,7 +312,8 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False, theme_id: str | 
         print(message)
         return 0
 
-    message_id = send_telegram(message)
+    reply_markup = archive_reply_markup(book_id, passage)
+    message_id = send_telegram(message, reply_markup=reply_markup)
     state.setdefault("published_slots", []).append(slot_key)
     state["published_slots"] = state["published_slots"][-100:]
     state.setdefault("recent", {}).setdefault(book_id, []).append(passage["id"])
