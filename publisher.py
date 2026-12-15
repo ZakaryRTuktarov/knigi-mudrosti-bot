@@ -297,6 +297,26 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False, theme_id: str | 
 
 
 
+def preview_daily(day: date | None = None) -> int:
+    """Preview the complete six-post daily plan without sending or writing state."""
+    plan_day = day or datetime.now(TZ).date()
+    passages = read_json(DATA_PATH, {})
+    validate_passages(passages)
+    state = read_json(STATE_PATH, {"recent": {}})
+    print(f"ПРЕДПРОСМОТР: {plan_day.isoformat()} / тема: {theme_for_day(plan_day)[1]}")
+    for item in build_daily_plan(plan_day):
+        passage = choose_passage(
+            item["book_id"], passages, state, theme_id=item["theme_id"]
+        )
+        print(
+            f"\\n===== {item['scheduled_at']:%Y-%m-%d %H:%M %Z} / "
+            f"{BOOKS[item['book_id']]['name']} =====\\n"
+        )
+        print(format_message(item["book_id"], passage, theme_id=item["theme_id"]))
+    print("\\nПредпросмотр завершён. Ничего не отправлено в Telegram.")
+    return 0
+
+
 def publish_due(now: datetime | None = None) -> int:
     """Publish one due slot; do not backfill stale slots after an outage."""
     local_now = now.astimezone(TZ) if now else datetime.now(TZ)
@@ -379,13 +399,17 @@ def main() -> int:
     parser.add_argument("--cron", help="Устаревший статический слот cron (для совместимости)")
     parser.add_argument("--daily", action="store_true", help="Опубликовать один созревший слот ежедневного плана")
     parser.add_argument("--show-plan", action="store_true", help="Показать случайное расписание на дату, без публикации")
-    parser.add_argument("--date", help="Дата для --show-plan в формате YYYY-MM-DD")
+    parser.add_argument("--preview-daily", action="store_true", help="Показать все шесть публикаций на день без отправки")
+    parser.add_argument("--date", help="Дата для --show-plan или --preview-daily в формате YYYY-MM-DD")
     args = parser.parse_args()
 
     if args.check_access:
         return check_telegram_access()
 
     now = datetime.now(TZ)
+    if args.preview_daily:
+        plan_day = date.fromisoformat(args.date) if args.date else now.date()
+        return preview_daily(plan_day)
     if args.show_plan:
         plan_day = date.fromisoformat(args.date) if args.date else now.date()
         for item in build_daily_plan(plan_day):
