@@ -1,0 +1,32 @@
+name: Validate themed passage libraries
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/passages.json"
+      - "publisher.py"
+      - "test_publisher.py"
+      - ".github/workflows/validate-libraries.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run unit tests and data validation
+        run: python -m unittest -v
+      - name: Preview all six daily posts (no Telegram send)
+        run: python publisher.py --preview-daily
+      - name: Preview the randomized Moscow timetable
+        run: python publisher.py --show-plan
