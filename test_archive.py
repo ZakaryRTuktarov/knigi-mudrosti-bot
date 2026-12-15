@@ -25,9 +25,11 @@ class ArchivePublisherTests(unittest.TestCase):
             for item in items
         }
         verse_count = sum(verse_counts.values())
-        self.assertEqual(verse_count, 700, verse_counts)
+        self.assertEqual(verse_count, 701, verse_counts)
         chapter_nine = next(item for item in items if item["key"] == "bhagavad_gita:9")
+        chapter_thirteen = next(item for item in items if item["key"] == "bhagavad_gita:13")
         self.assertIn("4. [Русский текст стиха отсутствует", chapter_nine["body"])
+        self.assertIn("35. [Русский текст стиха отсутствует", chapter_thirteen["body"])
         for item in items:
             self.assertNotIn("{", item["body"], item["key"])
             self.assertNotIn("}", item["body"], item["key"])
