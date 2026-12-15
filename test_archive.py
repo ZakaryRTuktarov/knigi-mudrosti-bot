@@ -18,7 +18,7 @@ class ArchivePublisherTests(unittest.TestCase):
                 self.assertEqual(len(items), count)
                 self.assertTrue(all(item["body"].strip() for item in items))
 
-    def test_bhagavad_gita_archive_contains_700_verse_units_without_editorial_notes(self):
+    def test_bhagavad_gita_archive_preserves_numbering_and_marks_source_gaps(self):
         items = archive.build_book_items("bhagavad_gita")
         verse_counts = {
             item["key"]: len(__import__("re").findall(r"(?m)^\d+\.", item["body"]))
@@ -33,6 +33,12 @@ class ArchivePublisherTests(unittest.TestCase):
         for item in items:
             self.assertNotIn("{", item["body"], item["key"])
             self.assertNotIn("}", item["body"], item["key"])
+
+    def test_clean_markup_removes_unmatched_and_nested_brace_notes(self):
+        self.assertEqual(
+            archive.clean_markup("Текст {примечание {вложенное}} и артефакт}"),
+            "Текст  и артефакт",
+        )
 
     def test_stanza_paragraphs_are_not_split_when_they_fit(self):
         body = "1. Первая строфа\nеё продолжение\n\n2. Вторая строфа\nеё продолжение"
