@@ -34,6 +34,78 @@ class PublisherTests(unittest.TestCase):
         for unwanted in ("Перевод:", "Источник:", "Тестовый перевод", "https://example.org/source", "#Коран"):
             self.assertNotIn(unwanted, message)
 
+    def test_archive_button_links_to_matching_published_chapter(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        passage = {
+            "reference": "Глава 5 «Глупец», строфы 60–63",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            map_path = Path(directory) / "archive_message_map.json"
+            map_path.write_text(json.dumps({
+                "channel_username": "wisdom_archive",
+                "entries": {
+                    "dhammapada:5": {
+                        "complete": True,
+                        "message_ids": [123],
+                    }
+                },
+            }), encoding="utf-8")
+            with patch.object(publisher, "ARCHIVE_MAP_PATH", map_path), patch.dict(
+                os.environ, {"TELEGRAM_ARCHIVE_CHANNEL_USERNAME": "wisdom_archive"}
+            ):
+                markup = publisher.archive_reply_markup("dhammapada", passage)
+        self.assertEqual(
+            markup,
+            {"inline_keyboard": [[{
+                "text": "Перейти к писанию",
+                "url": "https://t.me/wisdom_archive/123",
+            }]]},
+        )
+
+    def test_archive_button_is_omitted_when_matching_text_is_not_published(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        passage = {"reference": "Сура 2 «Корова», аяты 36–37"}
+        with tempfile.TemporaryDirectory() as directory:
+            map_path = Path(directory) / "archive_message_map.json"
+            map_path.write_text(json.dumps({
+                "channel_username": "wisdom_archive",
+                "entries": {},
+            }), encoding="utf-8")
+            with patch.object(publisher, "ARCHIVE_MAP_PATH", map_path), patch.dict(
+                os.environ, {"TELEGRAM_ARCHIVE_CHANNEL_USERNAME": "wisdom_archive"}
+            ):
+                markup = publisher.archive_reply_markup("quran", passage)
+        self.assertIsNone(markup)
+
+    def test_archive_button_rejects_a_mismatched_channel_username(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            map_path = Path(directory) / "archive_message_map.json"
+            map_path.write_text(json.dumps({
+                "channel_username": "old_archive",
+                "entries": {},
+            }), encoding="utf-8")
+            with patch.object(publisher, "ARCHIVE_MAP_PATH", map_path), patch.dict(
+                os.environ, {"TELEGRAM_ARCHIVE_CHANNEL_USERNAME": "new_archive"}
+            ):
+                with self.assertRaisesRegex(RuntimeError, "относится к"):
+                    publisher.archive_reply_markup(
+                        "dhammapada",
+                        {"reference": "Глава 5 «Глупец», строфы 60–63"},
+                    )
+
     def test_empty_library_is_rejected(self):
         empty = {book_id: [] for book_id in publisher.BOOKS}
         with self.assertRaisesRegex(RuntimeError, "пока не готова"):
