@@ -18,7 +18,8 @@ DATA_PATH = ROOT / "data" / "passages.json"
 STATE_PATH = ROOT / "data" / "state.json"
 TZ = ZoneInfo("Europe/Moscow")
 CHANNEL_ID = "@koran_bible_tora"
-HISTORY_LIMIT = 14
+HISTORY_LIMIT = 7
+MIN_PASSAGES_PER_THEME = 2
 MIN_PASSAGES_PER_BOOK = HISTORY_LIMIT + 1
 
 SCHEDULE_CRONS = {
@@ -86,8 +87,9 @@ def next_due_publication(now: datetime, state: dict) -> dict | None:
     """Find the oldest due slot that has not already been published."""
     local_now = now.astimezone(TZ)
     published = set(state.get("published_slots", []))
+    skipped = set(state.get("skipped_slots", []))
     for item in build_daily_plan(local_now.date()):
-        if item["scheduled_at"] <= local_now and item["slot_key"] not in published:
+        if item["scheduled_at"] <= local_now and item["slot_key"] not in published and item["slot_key"] not in skipped:
             return item
     return None
 
@@ -154,6 +156,10 @@ def validate_passages(
         raise RuntimeError("Библиотека пока не готова к публикации:\n- " + "\n- ".join(errors))
 
 
+class NoEligiblePassage(RuntimeError):
+    """No unused, theme-matched passage is available for a scheduled slot."""
+
+
 def choose_passage(book_id: str, passages: dict, state: dict, theme_id: str | None = None) -> dict:
     entries = [p for p in passages.get(book_id, []) if isinstance(p, dict) and p.get("approved") is True]
     if theme_id:
@@ -161,11 +167,11 @@ def choose_passage(book_id: str, passages: dict, state: dict, theme_id: str | No
     recent = set(state.get("recent", {}).get(book_id, []))
     candidates = [p for p in entries if p["id"] not in recent]
     if not candidates:
-        candidates = entries
-    if not candidates:
         if theme_id:
-            raise RuntimeError(f"Нет утверждённых отрывков для {book_id} по теме «{THEME_LABELS.get(theme_id, theme_id)}»")
-        raise RuntimeError(f"Нет утверждённых отрывков для {book_id}")
+            raise NoEligiblePassage(
+                f"Нет неиспользованного отрывка для {book_id} по теме «{THEME_LABELS.get(theme_id, theme_id)}»"
+            )
+        raise RuntimeError(f"Нет неиспользованных утверждённых отрывков для {book_id}")
     return random.SystemRandom().choice(candidates)
 
 
@@ -235,8 +241,8 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False, theme_id: str | 
         raise RuntimeError(f"Неизвестная книга: {book_id}")
 
     state = read_json(STATE_PATH, {"published_slots": [], "recent": {}, "telegram_message_ids": []})
-    if slot_key in state.get("published_slots", []):
-        print(f"Слот {slot_key} уже отмечен как опубликованный; повтор пропущен.")
+    if slot_key in state.get("published_slots", []) or slot_key in state.get("skipped_slots", []):
+        print(f"Слот {slot_key} уже обработан; повтор пропущен.")
         return 0
 
     passages = read_json(DATA_PATH, {})
@@ -263,18 +269,37 @@ def publish(book_id: str, slot_key: str, dry_run: bool = False, theme_id: str | 
 
 
 def publish_due(now: datetime | None = None) -> int:
-    """Publish at most one due daily slot; safe to call from a five-minute cron."""
+    """Publish one due slot; do not backfill stale slots after an outage."""
     local_now = now.astimezone(TZ) if now else datetime.now(TZ)
-    state = read_json(STATE_PATH, {"published_slots": [], "recent": {}, "telegram_message_ids": []})
+    state = read_json(
+        STATE_PATH,
+        {"published_slots": [], "skipped_slots": [], "recent": {}, "telegram_message_ids": []},
+    )
     item = next_due_publication(local_now, state)
     if item is None:
         print("Сейчас нет неопубликованного слота.")
         return 0
-    return publish(
-        item["book_id"],
-        item["slot_key"],
-        theme_id=item["theme_id"],
-    )
+
+    # A delayed runner must not publish yesterday's quote out of order.
+    if (local_now - item["scheduled_at"]).total_seconds() > 30 * 60:
+        state.setdefault("skipped_slots", []).append(item["slot_key"])
+        state["skipped_slots"] = state["skipped_slots"][-100:]
+        save_state(state)
+        print(f"Слот {item['slot_key']} пропущен: опоздание больше 30 минут.")
+        return 0
+
+    try:
+        return publish(
+            item["book_id"],
+            item["slot_key"],
+            theme_id=item["theme_id"],
+        )
+    except NoEligiblePassage as exc:
+        state.setdefault("skipped_slots", []).append(item["slot_key"])
+        state["skipped_slots"] = state["skipped_slots"][-100:]
+        save_state(state)
+        print(f"Слот {item['slot_key']} пропущен: {exc}")
+        return 0
 
 def check_telegram_access() -> int:
     """Verify bot token and channel posting rights without sending a message."""
