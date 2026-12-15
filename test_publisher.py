@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import date
 
@@ -48,6 +49,7 @@ class PublisherTests(unittest.TestCase):
                     "source_url": "https://example.org",
                     "rights_note": "public domain / verified permission",
                     "approved": True,
+                    "themes": [theme_id for theme_id, _label in publisher.DAILY_THEMES],
                 }
                 for n in range(15)
             ]
