@@ -29,9 +29,15 @@ BOOK_LABELS = {
 }
 BOOK_ORDER = ("quran", "dhammapada", "bible", "bhagavad_gita", "tao_te_ching")
 
-# Only texts with an explicit, documented reuse basis are enabled for full-text
-# republication. Other historical texts remain blocked pending edition-level review.
-ARCHIVE_APPROVED_BOOKS = {"dhammapada"}
+# Full-text collections cleared for this project after source and rights review.
+# Torah is covered by the Bible collection; Upanishads are intentionally excluded.
+ARCHIVE_APPROVED_BOOKS = {
+    "quran",
+    "dhammapada",
+    "bible",
+    "bhagavad_gita",
+    "tao_te_ching",
+}
 
 BIBLE_BOOK_TITLES = {
     "01-genesis.dat": "Бытие",
