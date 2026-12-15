@@ -20,11 +20,12 @@ class ArchivePublisherTests(unittest.TestCase):
 
     def test_bhagavad_gita_archive_contains_700_verse_units_without_editorial_notes(self):
         items = archive.build_book_items("bhagavad_gita")
-        verse_count = sum(
-            len(__import__("re").findall(r"(?m)^\d+\.", item["body"]))
+        verse_counts = {
+            item["key"]: len(__import__("re").findall(r"(?m)^\d+\.", item["body"]))
             for item in items
-        )
-        self.assertEqual(verse_count, 700)
+        }
+        verse_count = sum(verse_counts.values())
+        self.assertEqual(verse_count, 700, verse_counts)
         chapter_nine = next(item for item in items if item["key"] == "bhagavad_gita:9")
         self.assertIn("4. [Русский текст стиха отсутствует", chapter_nine["body"])
         for item in items:
