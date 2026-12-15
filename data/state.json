@@ -1,5 +1,13 @@
 {
-  "published_slots": [],
-  "recent": {},
-  "telegram_message_ids": []
+  "published_slots": [
+    "manual-2026-12-15T03:43+03:00-quran"
+  ],
+  "recent": {
+    "quran": [
+      "quran-draft-103"
+    ]
+  },
+  "telegram_message_ids": [
+    3
+  ]
 }
