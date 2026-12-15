@@ -1,8 +1,9 @@
 name: Daily sacred-text publications
 
-# Scheduling will be re-enabled after the six passage libraries pass review.
-# Until then, run this workflow manually for previews and explicit tests.
+# Daily automatic publication. GitHub cron is UTC; 05:00–19:55 UTC is 08:00–22:55 Moscow.
 on:
+  schedule:
+    - cron: "*/5 5-19 * * *"
   workflow_dispatch:
     inputs:
       book:
@@ -54,8 +55,11 @@ jobs:
           TELEGRAM_CHANNEL_ID: "@koran_bible_tora"
           MANUAL_BOOK: ${{ inputs.book }}
           MANUAL_ACTION: ${{ inputs.action }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$MANUAL_ACTION" = "validate_access" ]; then
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python publisher.py --daily
+          elif [ "$MANUAL_ACTION" = "validate_access" ]; then
             python publisher.py --check-access
           elif [ "$MANUAL_ACTION" = "publish" ]; then
             python publisher.py --book "$MANUAL_BOOK"
@@ -64,7 +68,7 @@ jobs:
           fi
 
       - name: Save publication history
-        if: inputs.action == 'publish'
+        if: github.event_name == 'schedule' || inputs.action == 'publish'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
