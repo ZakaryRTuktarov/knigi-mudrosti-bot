@@ -133,8 +133,10 @@ def clean_markup(value: str) -> str:
     for character in value:
         if character == "{":
             depth += 1
-        elif character == "}" and depth:
-            depth -= 1
+        elif character == "}":
+            if depth:
+                depth -= 1
+            # Discard unmatched closing braces as transcription artifacts too.
         elif depth == 0:
             result.append(character)
     return "".join(result).strip()
