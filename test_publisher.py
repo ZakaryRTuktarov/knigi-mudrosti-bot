@@ -122,7 +122,7 @@ class PublisherTests(unittest.TestCase):
         data = {"quran": [passage]}
         chosen = publisher.choose_passage("quran", data, {}, theme_id="wisdom")
         self.assertEqual(chosen["id"], "quran-test")
-        with self.assertRaisesRegex(RuntimeError, "Нет утверждённых отрывков"):
+        with self.assertRaises(publisher.NoEligiblePassage):
             publisher.choose_passage("quran", data, {}, theme_id="patience")
 
     def test_due_slot_is_selected_once_in_time_order(self):
@@ -187,7 +187,8 @@ class PublisherTests(unittest.TestCase):
         day = date(2026, 12, 15)
         first = publisher.build_daily_plan(day)[0]
         state = {"skipped_slots": [first["slot_key"]], "published_slots": []}
-        following = publisher.next_due_publication(first["scheduled_at"], state)
+        later = publisher.build_daily_plan(day)[1]["scheduled_at"]
+        following = publisher.next_due_publication(later, state)
         self.assertNotEqual(following["slot_key"], first["slot_key"])
 
 if __name__ == "__main__":
