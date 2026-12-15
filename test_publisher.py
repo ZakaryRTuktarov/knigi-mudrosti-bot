@@ -102,6 +102,10 @@ class PublisherTests(unittest.TestCase):
         self.assertTrue(all(8 <= hour <= 22 for hour in hours))
         self.assertTrue(all(item["scheduled_at"].minute % 5 == 0 for item in plan))
         self.assertTrue(all(item["scheduled_at"].tzinfo is publisher.TZ for item in plan))
+        self.assertTrue(all(
+            item["scheduled_at"].hour < 22 or item["scheduled_at"].minute == 0
+            for item in plan
+        ))
 
     def test_daily_theme_is_common_to_the_whole_day(self):
         plan = publisher.build_daily_plan(date(2026, 12, 15))
