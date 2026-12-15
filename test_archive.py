@@ -18,6 +18,24 @@ class ArchivePublisherTests(unittest.TestCase):
                 self.assertEqual(len(items), count)
                 self.assertTrue(all(item["body"].strip() for item in items))
 
+    def test_bhagavad_gita_archive_contains_700_verse_units_without_editorial_notes(self):
+        items = archive.build_book_items("bhagavad_gita")
+        verse_count = sum(
+            len(__import__("re").findall(r"(?m)^\d+\.", item["body"]))
+            for item in items
+        )
+        self.assertEqual(verse_count, 700)
+        for item in items:
+            self.assertNotIn("{", item["body"], item["key"])
+            self.assertNotIn("}", item["body"], item["key"])
+
+    def test_stanza_paragraphs_are_not_split_when_they_fit(self):
+        body = "1. Первая строфа\nеё продолжение\n\n2. Вторая строфа\nеё продолжение"
+        chunks = archive.split_body(body, limit=34)
+        self.assertEqual(len(chunks), 2)
+        self.assertIn("1. Первая строфа\nеё продолжение", chunks[0])
+        self.assertIn("2. Вторая строфа\nеё продолжение", chunks[1])
+
     def test_dhammapada_contains_423_verses(self):
         items = archive.build_book_items("dhammapada")
         verse_count = sum(
