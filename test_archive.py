@@ -25,6 +25,8 @@ class ArchivePublisherTests(unittest.TestCase):
             for item in items
         )
         self.assertEqual(verse_count, 700)
+        chapter_nine = next(item for item in items if item["key"] == "bhagavad_gita:9")
+        self.assertIn("4. [Русский текст стиха отсутствует", chapter_nine["body"])
         for item in items:
             self.assertNotIn("{", item["body"], item["key"])
             self.assertNotIn("}", item["body"], item["key"])
