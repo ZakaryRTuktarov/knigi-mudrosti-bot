@@ -148,5 +148,45 @@ class PublisherTests(unittest.TestCase):
         self.assertIn("Тема дня: Мудрость", message)
 
 
+
+    def test_all_committed_libraries_are_ready_and_thematically_covered(self):
+        from pathlib import Path
+        data = json.loads((Path(__file__).parent / "data" / "passages.json").read_text(encoding="utf-8"))
+        publisher.validate_passages(data)
+        for book_id in publisher.BOOKS:
+            approved = [p for p in data[book_id] if p.get("approved") is True]
+            for theme_id, _label in publisher.DAILY_THEMES:
+                self.assertGreaterEqual(
+                    sum(theme_id in p.get("themes", []) for p in approved),
+                    publisher.MIN_PASSAGES_PER_THEME,
+                    f"{book_id} lacks coverage for {theme_id}",
+                )
+            for passage in approved:
+                message = publisher.format_message(book_id, passage, theme_id="wisdom")
+                self.assertLessEqual(len(message), 4096)
+
+    def test_theme_selection_does_not_fallback_to_recent_quote(self):
+        passage = {
+            "id": "quran-test",
+            "reference": "Сура 1, аят 1",
+            "text": "Текст",
+            "translation": "Переводчик",
+            "source_url": "https://example.org",
+            "rights_note": "Подтверждённый источник",
+            "approved": True,
+            "themes": ["wisdom"],
+        }
+        data = {"quran": [passage]}
+        state = {"recent": {"quran": ["quran-test"]}}
+        with self.assertRaises(publisher.NoEligiblePassage):
+            publisher.choose_passage("quran", data, state, theme_id="wisdom")
+
+    def test_skipped_slots_are_not_selected_again(self):
+        day = date(2026, 12, 15)
+        first = publisher.build_daily_plan(day)[0]
+        state = {"skipped_slots": [first["slot_key"]], "published_slots": []}
+        following = publisher.next_due_publication(first["scheduled_at"], state)
+        self.assertNotEqual(following["slot_key"], first["slot_key"])
+
 if __name__ == "__main__":
     unittest.main()
