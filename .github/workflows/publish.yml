@@ -54,6 +54,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: "@koran_bible_tora"
+          TELEGRAM_ARCHIVE_CHANNEL_ID: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_ID }}
+          TELEGRAM_ARCHIVE_CHANNEL_USERNAME: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_USERNAME }}
           MANUAL_BOOK: ${{ inputs.book }}
           MANUAL_ACTION: ${{ inputs.action }}
           EVENT_NAME: ${{ github.event_name }}
