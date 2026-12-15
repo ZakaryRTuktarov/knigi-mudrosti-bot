@@ -101,8 +101,11 @@ class ArchivePublisherTests(unittest.TestCase):
                     expected,
                 )
 
-    def test_dhammapada_is_the_only_currently_authorized_fulltext(self):
-        self.assertEqual(archive.ARCHIVE_APPROVED_BOOKS, {"dhammapada"})
+    def test_all_reviewed_collections_are_authorized_for_fulltext_archive(self):
+        self.assertEqual(
+            archive.ARCHIVE_APPROVED_BOOKS,
+            {"quran", "dhammapada", "bible", "bhagavad_gita", "tao_te_ching"},
+        )
 
     def test_torah_is_not_a_separate_copy_in_archive_order(self):
         self.assertNotIn("torah", archive.BOOK_ORDER)
