@@ -155,6 +155,35 @@ def validate_passages(
     if errors:
         raise RuntimeError("Библиотека пока не готова к публикации:\n- " + "\n- ".join(errors))
 
+    if book_ids is None:
+        for book_id in checked_books:
+            approved = [
+                item for item in data.get(book_id, [])
+                if isinstance(item, dict) and item.get("approved") is True
+            ]
+            for item in approved:
+                themes = item.get("themes")
+                if not isinstance(themes, list) or not themes:
+                    errors.append(f"{book_id}/{item.get('id', '?')}: нет тематических меток")
+                    continue
+                unknown = [theme for theme in themes if theme not in THEME_LABELS]
+                if unknown:
+                    errors.append(
+                        f"{book_id}/{item.get('id', '?')}: неизвестные темы {', '.join(map(str, unknown))}"
+                    )
+            for theme_id, theme_label in DAILY_THEMES:
+                count = sum(
+                    isinstance(item.get("themes"), list) and theme_id in item["themes"]
+                    for item in approved
+                )
+                if count < MIN_PASSAGES_PER_THEME:
+                    errors.append(
+                        f"{BOOKS[book_id]['name']}: по теме «{theme_label}» только {count}; "
+                        f"нужно минимум {MIN_PASSAGES_PER_THEME}"
+                    )
+        if errors:
+            raise RuntimeError("Тематическая библиотека пока не готова:\n- " + "\n- ".join(errors))
+
 
 class NoEligiblePassage(RuntimeError):
     """No unused, theme-matched passage is available for a scheduled slot."""
