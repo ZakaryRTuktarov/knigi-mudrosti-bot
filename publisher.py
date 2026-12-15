@@ -71,7 +71,7 @@ def build_daily_plan(day: date) -> list[dict]:
     theme_id, theme_label = theme_for_day(day)
     plan = []
     for book_id, hour in zip(order, hours):
-        minute = rng.randrange(60 // DAILY_MINUTE_STEP) * DAILY_MINUTE_STEP
+        minute = 0 if hour == DAILY_END_HOUR else rng.randrange(60 // DAILY_MINUTE_STEP) * DAILY_MINUTE_STEP
         scheduled_at = datetime(day.year, day.month, day.day, hour, minute, tzinfo=TZ)
         plan.append({
             "book_id": book_id,
