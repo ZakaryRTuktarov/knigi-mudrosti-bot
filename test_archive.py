@@ -1,9 +1,33 @@
 import unittest
+from unittest.mock import patch
 
 import archive_publisher as archive
 
 
 class ArchivePublisherTests(unittest.TestCase):
+    def test_telegram_message_edit_treats_unchanged_message_as_successful_noop(self):
+        error = RuntimeError(
+            'Telegram API editMessageText: HTTP 400: '
+            '{"ok":false,"description":"Bad Request: message is not modified: '
+            'specified new message content and reply markup are exactly the same"}'
+        )
+        with patch.object(archive, "telegram_api", side_effect=error):
+            self.assertFalse(archive.edit_telegram_message("editMessageText", {}))
+
+    def test_telegram_message_edit_does_not_suppress_other_errors(self):
+        error = RuntimeError("Telegram API editMessageText: HTTP 400: Bad Request: message text is empty")
+        with patch.object(archive, "telegram_api", side_effect=error):
+            with self.assertRaisesRegex(RuntimeError, "message text is empty"):
+                archive.edit_telegram_message("editMessageText", {})
+
+    def test_archive_message_edit_uses_safe_noop_handling(self):
+        error = RuntimeError(
+            'Telegram API editMessageText: HTTP 400: '
+            '{"ok":false,"description":"Bad Request: message is not modified"}'
+        )
+        with patch.object(archive, "telegram_api", side_effect=error):
+            archive.edit_archive_message("-100123", 456, "same text")
+
     def test_all_fulltext_collections_have_expected_extents(self):
         expected = {
             "quran": 114,
