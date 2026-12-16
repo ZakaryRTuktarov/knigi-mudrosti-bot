@@ -230,8 +230,8 @@ def build_quran_items() -> list[dict]:
     for item in surahs:
         number = int(item["surah"])
         title = f"Сура {number}. {item['title']}"
-        raw_lines = item["text"].replace("\\r", "").splitlines()
-        body = "\\n\\n".join(line.strip() for line in raw_lines if line.strip())
+        raw_lines = item["text"].replace("\r", "").splitlines()
+        body = "\n\n".join(line.strip() for line in raw_lines if line.strip())
         items.append(make_item(f"quran:{number}", "quran", title, body))
     if len(items) != 114:
         raise RuntimeError(f"Коран: найдено сур {len(items)}, ожидалось 114")
@@ -391,7 +391,7 @@ def build_tao_items() -> list[dict]:
         body = path.read_text(encoding="utf-8").strip()
         # The historical translation is transcribed as one paragraph; separate
         # complete sentences for comfortable reading without changing wording.
-        body = re.sub(r"(?<=[.!?])\\s+(?=[А-ЯЁ«„])", "\\n\\n", body)
+        body = re.sub(r"(?<=[.!?])\s+(?=[А-ЯЁ«„])", "\n\n", body)
         items.append(make_item(
             f"tao_te_ching:{number}",
             "tao_te_ching",
