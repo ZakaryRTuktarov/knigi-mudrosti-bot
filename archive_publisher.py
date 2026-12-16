@@ -583,22 +583,13 @@ def reformat_item(item: dict, map_data: dict, channel_id: str, username: str) ->
             f"({len(message_ids)} → {len(messages)}). Останавливаюсь, чтобы не оставлять "
             "устаревшие части в архиве."
         )
+    if len(messages) != len(message_ids):
+        raise RuntimeError(
+            f"Для {item['key']} число частей меняется ({len(message_ids)} → {len(messages)}). "
+            "Автоматическое добавление частей отключено: оно нарушило бы порядок глав в канале."
+        )
     for index, message_id in enumerate(message_ids):
         edit_archive_message(channel_id, int(message_id), messages[index])
-    for index in range(len(message_ids), len(messages)):
-        result = telegram_api("sendMessage", {
-            "chat_id": channel_id,
-            "text": messages[index],
-            "disable_notification": True,
-            "link_preview_options": {"is_disabled": True},
-        })
-        message_ids.append(int(result["message_id"]))
-        entry["message_ids"] = message_ids
-        entry["url"] = f"https://t.me/{username}/{message_ids[0]}"
-        entry["parts_total"] = len(messages)
-        map_data["entries"][item["key"]] = entry
-        save_map(map_data)
-        time.sleep(PAUSE_SECONDS)
     entry["message_ids"] = message_ids
     entry["parts_total"] = len(messages)
     entry["complete"] = True
@@ -614,9 +605,23 @@ def reformat_scope(scope: str) -> int:
     if map_data.get("channel_username", "").lower() != username.lower():
         raise RuntimeError("Username канала не совпадает с картой архива; ничего не меняю.")
     selected = BOOK_ORDER if scope == "all" else (scope,)
-    for book_id in selected:
-        for item in build_book_items(book_id):
-            reformat_item(item, map_data, channel_id, username)
+    items = [item for book_id in selected for item in build_book_items(book_id)]
+    # Preflight the entire selection before editing anything: existing Telegram
+    # messages must remain in-place and in chapter order.
+    for item in items:
+        entry = map_data.get("entries", {}).get(item["key"], {})
+        message_ids = entry.get("message_ids", [])
+        if not entry.get("complete") or not message_ids:
+            raise RuntimeError(f"Нельзя безопасно переформатировать незавершённый раздел: {item['key']}")
+        new_count = len(render_messages(item))
+        if new_count != len(message_ids):
+            raise RuntimeError(
+                f"Предварительная проверка остановлена: {item['key']} "
+                f"изменит число сообщений ({len(message_ids)} → {new_count}). "
+                "Ничего не изменено; требуется отдельный план переноса частей."
+            )
+    for item in items:
+        reformat_item(item, map_data, channel_id, username)
     if all_items_complete(map_data):
         publish_index(map_data, channel_id, username)
     return 0
