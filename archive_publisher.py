@@ -514,8 +514,24 @@ def check_access() -> int:
     return 0
 
 
-def render_messages(item: dict) -> list[str]:
-    chunks = split_body(item["body"])
+def render_messages(item: dict, expected_count: int | None = None) -> list[str]:
+    # Existing Telegram message IDs are permanent navigation targets. During
+    # reformatting, tune the chunk limit so the new layout fits the same number
+    # of messages instead of deleting or inserting parts.
+    if expected_count is None:
+        chunks = split_body(item["body"])
+    else:
+        candidates = [
+            (limit, split_body(item["body"], limit))
+            for limit in range(CHUNK_LIMIT, 299, -1)
+        ]
+        matching = [(limit, parts) for limit, parts in candidates if len(parts) == expected_count]
+        if not matching:
+            raise RuntimeError(
+                f"Невозможно сохранить {expected_count} частей для {item['key']} "
+                "без нарушения границ текста. Нужен ручной план переноса."
+            )
+        _limit, chunks = matching[0]
     messages = []
     for number, chunk in enumerate(chunks, start=1):
         header = f"КНИГИ МУДРОСТИ\n\n{BOOK_LABELS[item['book_id']]}\n{item['title']}"
@@ -576,7 +592,7 @@ def reformat_item(item: dict, map_data: dict, channel_id: str, username: str) ->
     message_ids = list(entry.get("message_ids", []))
     if not entry.get("complete") or not message_ids:
         raise RuntimeError(f"Нельзя безопасно переформатировать незавершённый раздел: {item['key']}")
-    messages = render_messages(item)
+    messages = render_messages(item, expected_count=len(message_ids))
     if len(messages) < len(message_ids):
         raise RuntimeError(
             f"Новый формат сокращает число сообщений для {item['key']} "
@@ -614,7 +630,12 @@ def reformat_scope(scope: str) -> int:
         message_ids = entry.get("message_ids", [])
         if not entry.get("complete") or not message_ids:
             raise RuntimeError(f"Нельзя безопасно переформатировать незавершённый раздел: {item['key']}")
-        new_count = len(render_messages(item))
+        try:
+            new_count = len(render_messages(item, expected_count=len(message_ids)))
+        except RuntimeError as exc:
+            raise RuntimeError(
+                f"Предварительная проверка остановлена: {exc} Ничего не изменено."
+            ) from exc
         if new_count != len(message_ids):
             raise RuntimeError(
                 f"Предварительная проверка остановлена: {item['key']} "
