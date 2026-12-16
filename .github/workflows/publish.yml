@@ -8,7 +8,7 @@ on:
     - cron: "0 10 * * *"  # 13:00 Moscow — Bible
     - cron: "0 12 * * *"  # 15:00 Moscow — Torah
     - cron: "0 15 * * *"  # 18:00 Moscow — Bhagavad Gita
-    - cron: "0 18 * * *"  # 21:00 Moscow — Tao Te Ching"
+    - cron: "0 18 * * *"  # 21:00 Moscow — Tao Te Ching
   workflow_dispatch:
     inputs:
       book:
