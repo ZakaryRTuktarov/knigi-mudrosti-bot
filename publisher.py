@@ -26,13 +26,15 @@ HISTORY_LIMIT = 7
 MIN_PASSAGES_PER_THEME = 2
 MIN_PASSAGES_PER_BOOK = 15
 
+# GitHub cron is UTC; values are Moscow publication hours.
+# Six fixed daily slots, one distinct scripture per slot.
 SCHEDULE_CRONS = {
-    "0 6 * * *": (6, "quran"),
-    "0 9 * * *": (9, "dhammapada"),
-    "0 12 * * *": (12, "bible"),
-    "0 14 * * *": (14, "bhagavad_gita"),
-    "0 16 * * *": (16, "tao_te_ching"),
-    "0 20 * * *": (20, "torah"),
+    "0 6 * * *": (9, "quran"),
+    "0 8 * * *": (11, "dhammapada"),
+    "0 10 * * *": (13, "bible"),
+    "0 12 * * *": (15, "torah"),
+    "0 15 * * *": (18, "bhagavad_gita"),
+    "0 18 * * *": (21, "tao_te_ching"),
 }
 
 BOOKS = {
@@ -472,7 +474,7 @@ def main() -> int:
         return publish_due(now)
     if args.cron:
         scheduled_hour, book_id = resolve_schedule(args.cron)
-        slot_key = f"{now:%Y-%m-%d}-{scheduled_hour:02d}:00"
+        slot_key = f"{now:%Y-%m-%d}-{scheduled_hour:02d}:00-{book_id}"
     elif args.book:
         book_id = args.book
         slot_key = f"manual-{now.isoformat(timespec='minutes')}-{book_id}"
