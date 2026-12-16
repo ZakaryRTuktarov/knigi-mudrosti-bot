@@ -521,7 +521,11 @@ def render_messages(item: dict, expected_count: int | None = None) -> list[str]:
     if expected_count is None:
         chunks = split_body(item["body"])
     else:
-        low, high = 300, CHUNK_LIMIT
+        header = f"КНИГИ МУДРОСТИ\\n\\n{BOOK_LABELS[item['book_id']]}\\n{item['title']}"
+        if expected_count > 1:
+            header += f"\\nЧасть 1 из {expected_count}"
+        max_body_limit = TELEGRAM_LIMIT - telegram_length(header) - 2
+        low, high = 300, max_body_limit
         chunks = None
         while low <= high:
             limit = (low + high) // 2
@@ -536,7 +540,7 @@ def render_messages(item: dict, expected_count: int | None = None) -> list[str]:
         if chunks is None:
             # Paragraph boundaries can make the count jump over a target.
             # Check a narrow neighborhood around the binary-search boundary.
-            for limit in range(max(300, high - 24), min(CHUNK_LIMIT, low + 24) + 1):
+            for limit in range(max(300, high - 24), min(max_body_limit, low + 24) + 1):
                 candidate = split_body(item["body"], limit)
                 if len(candidate) == expected_count:
                     chunks = candidate
