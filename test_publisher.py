@@ -286,5 +286,59 @@ class PublisherTests(unittest.TestCase):
         following = publisher.next_due_publication(later, state)
         self.assertNotEqual(following["slot_key"], first["slot_key"])
 
+    def test_publish_due_skips_all_stale_slots_and_publishes_latest_current_slot(self):
+        from datetime import datetime
+        from unittest.mock import patch
+
+        now = datetime(2026, 12, 16, 19, 35, tzinfo=publisher.TZ)
+        plan = publisher.build_daily_plan(now.date())
+        state = {"published_slots": [], "skipped_slots": [], "recent": {}, "telegram_message_ids": []}
+        stale_keys = [
+            item["slot_key"] for item in plan
+            if (now - item["scheduled_at"]).total_seconds() > 30 * 60
+        ]
+        current = [
+            item for item in plan
+            if (now - item["scheduled_at"]).total_seconds() <= 30 * 60
+            and item["scheduled_at"] <= now
+        ]
+        self.assertTrue(stale_keys)
+        self.assertTrue(current)
+        expected = max(current, key=lambda item: item["scheduled_at"])
+
+        with patch.object(publisher, "read_json", return_value=state), \
+             patch.object(publisher, "save_state") as save_state, \
+             patch.object(publisher, "publish", return_value=0) as publish:
+            publisher.publish_due(now)
+
+        self.assertEqual(state["skipped_slots"], stale_keys)
+        save_state.assert_called_once_with(state)
+        publish.assert_called_once_with(
+            expected["book_id"],
+            expected["slot_key"],
+            theme_id=expected["theme_id"],
+        )
+
+    def test_publish_due_skips_all_stale_slots_without_publishing_backlog(self):
+        from datetime import datetime
+        from unittest.mock import patch
+
+        now = datetime(2026, 12, 16, 19, 13, tzinfo=publisher.TZ)
+        plan = publisher.build_daily_plan(now.date())
+        state = {"published_slots": [], "skipped_slots": [], "recent": {}, "telegram_message_ids": []}
+        stale_keys = [
+            item["slot_key"] for item in plan
+            if item["scheduled_at"] <= now
+            and (now - item["scheduled_at"]).total_seconds() > 30 * 60
+        ]
+        with patch.object(publisher, "read_json", return_value=state), \
+             patch.object(publisher, "save_state") as save_state, \
+             patch.object(publisher, "publish") as publish:
+            publisher.publish_due(now)
+
+        self.assertEqual(state["skipped_slots"], stale_keys)
+        save_state.assert_called_once_with(state)
+        publish.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
