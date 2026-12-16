@@ -20,8 +20,8 @@ class ArchivePublisherTests(unittest.TestCase):
 
     def test_quran_verses_are_separated_for_readability(self):
         item = archive.build_book_items("quran")[0]
-        self.assertIn("\\n\\n1(2).", item["body"])
-        self.assertIn("\\n\\n2(3).", item["body"])
+        self.assertIn("\n\n1(2).", item["body"])
+        self.assertIn("\n\n2(3).", item["body"])
 
     def test_bible_verses_are_separated_for_readability(self):
         item = next(
