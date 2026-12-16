@@ -590,6 +590,7 @@ def reformat_item(item: dict, map_data: dict, channel_id: str, username: str) ->
         )
     for index, message_id in enumerate(message_ids):
         edit_archive_message(channel_id, int(message_id), messages[index])
+        time.sleep(PAUSE_SECONDS)
     entry["message_ids"] = message_ids
     entry["parts_total"] = len(messages)
     entry["complete"] = True
