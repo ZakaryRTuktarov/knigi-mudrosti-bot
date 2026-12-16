@@ -521,17 +521,31 @@ def render_messages(item: dict, expected_count: int | None = None) -> list[str]:
     if expected_count is None:
         chunks = split_body(item["body"])
     else:
-        candidates = [
-            (limit, split_body(item["body"], limit))
-            for limit in range(CHUNK_LIMIT, 299, -1)
-        ]
-        matching = [(limit, parts) for limit, parts in candidates if len(parts) == expected_count]
-        if not matching:
+        low, high = 300, CHUNK_LIMIT
+        chunks = None
+        while low <= high:
+            limit = (low + high) // 2
+            candidate = split_body(item["body"], limit)
+            if len(candidate) == expected_count:
+                chunks = candidate
+                break
+            if len(candidate) > expected_count:
+                low = limit + 1
+            else:
+                high = limit - 1
+        if chunks is None:
+            # Paragraph boundaries can make the count jump over a target.
+            # Check a narrow neighborhood around the binary-search boundary.
+            for limit in range(max(300, high - 24), min(CHUNK_LIMIT, low + 24) + 1):
+                candidate = split_body(item["body"], limit)
+                if len(candidate) == expected_count:
+                    chunks = candidate
+                    break
+        if chunks is None:
             raise RuntimeError(
                 f"Невозможно сохранить {expected_count} частей для {item['key']} "
                 "без нарушения границ текста. Нужен ручной план переноса."
             )
-        _limit, chunks = matching[0]
     messages = []
     for number, chunk in enumerate(chunks, start=1):
         header = f"КНИГИ МУДРОСТИ\n\n{BOOK_LABELS[item['book_id']]}\n{item['title']}"
