@@ -24,6 +24,7 @@ on:
           - preview
           - validate_access
           - publish
+          - reformat
 
 permissions:
   contents: write
@@ -59,12 +60,14 @@ jobs:
             python archive_publisher.py --check-access
           elif [ "$ARCHIVE_ACTION" = "publish" ]; then
             python archive_publisher.py --publish --scope "$ARCHIVE_SCOPE"
+          elif [ "$ARCHIVE_ACTION" = "reformat" ]; then
+            python archive_publisher.py --reformat --scope "$ARCHIVE_SCOPE"
           else
             python archive_publisher.py --preview --scope "$ARCHIVE_SCOPE"
           fi
 
       - name: Save archive message map
-        if: always() && inputs.action == 'publish'
+        if: always() && (inputs.action == 'publish' || inputs.action == 'reformat')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
