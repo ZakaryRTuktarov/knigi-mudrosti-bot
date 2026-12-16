@@ -230,7 +230,9 @@ def build_quran_items() -> list[dict]:
     for item in surahs:
         number = int(item["surah"])
         title = f"Сура {number}. {item['title']}"
-        items.append(make_item(f"quran:{number}", "quran", title, item["text"]))
+        raw_lines = item["text"].replace("\\r", "").splitlines()
+        body = "\\n\\n".join(line.strip() for line in raw_lines if line.strip())
+        items.append(make_item(f"quran:{number}", "quran", title, body))
     if len(items) != 114:
         raise RuntimeError(f"Коран: найдено сур {len(items)}, ожидалось 114")
     return items
@@ -387,6 +389,9 @@ def build_tao_items() -> list[dict]:
             continue
         number = int(match.group(1))
         body = path.read_text(encoding="utf-8").strip()
+        # The historical translation is transcribed as one paragraph; separate
+        # complete sentences for comfortable reading without changing wording.
+        body = re.sub(r"(?<=[.!?])\\s+(?=[А-ЯЁ«„])", "\\n\\n", body)
         items.append(make_item(
             f"tao_te_ching:{number}",
             "tao_te_ching",
@@ -552,6 +557,71 @@ def publish_item(item: dict, map_data: dict, channel_id: str, username: str) -> 
     print(f"Архив: {item['key']} — {len(messages)} сообщ. — {entry['url']}")
 
 
+def edit_archive_message(channel_id: str, message_id: int, text: str) -> None:
+    try:
+        telegram_api("editMessageText", {
+            "chat_id": channel_id,
+            "message_id": message_id,
+            "text": text,
+            "link_preview_options": {"is_disabled": True},
+        })
+    except RuntimeError as exc:
+        # Telegram returns this when an already well-formatted message is unchanged.
+        if "message is not modified" not in str(exc).lower():
+            raise
+
+
+def reformat_item(item: dict, map_data: dict, channel_id: str, username: str) -> None:
+    entry = map_data.get("entries", {}).get(item["key"], {})
+    message_ids = list(entry.get("message_ids", []))
+    if not entry.get("complete") or not message_ids:
+        raise RuntimeError(f"Нельзя безопасно переформатировать незавершённый раздел: {item['key']}")
+    messages = render_messages(item)
+    if len(messages) < len(message_ids):
+        raise RuntimeError(
+            f"Новый формат сокращает число сообщений для {item['key']} "
+            f"({len(message_ids)} → {len(messages)}). Останавливаюсь, чтобы не оставлять "
+            "устаревшие части в архиве."
+        )
+    for index, message_id in enumerate(message_ids):
+        edit_archive_message(channel_id, int(message_id), messages[index])
+    for index in range(len(message_ids), len(messages)):
+        result = telegram_api("sendMessage", {
+            "chat_id": channel_id,
+            "text": messages[index],
+            "disable_notification": True,
+            "link_preview_options": {"is_disabled": True},
+        })
+        message_ids.append(int(result["message_id"]))
+        entry["message_ids"] = message_ids
+        entry["url"] = f"https://t.me/{username}/{message_ids[0]}"
+        entry["parts_total"] = len(messages)
+        map_data["entries"][item["key"]] = entry
+        save_map(map_data)
+        time.sleep(PAUSE_SECONDS)
+    entry["message_ids"] = message_ids
+    entry["parts_total"] = len(messages)
+    entry["complete"] = True
+    entry["url"] = f"https://t.me/{username}/{message_ids[0]}"
+    map_data["entries"][item["key"]] = entry
+    save_map(map_data)
+    print(f"Оформление обновлено: {item['key']} — {len(messages)} сообщ.")
+
+
+def reformat_scope(scope: str) -> int:
+    channel_id, username = channel_config()
+    map_data = load_map()
+    if map_data.get("channel_username", "").lower() != username.lower():
+        raise RuntimeError("Username канала не совпадает с картой архива; ничего не меняю.")
+    selected = BOOK_ORDER if scope == "all" else (scope,)
+    for book_id in selected:
+        for item in build_book_items(book_id):
+            reformat_item(item, map_data, channel_id, username)
+    if all_items_complete(map_data):
+        publish_index(map_data, channel_id, username)
+    return 0
+
+
 def all_items_complete(map_data: dict) -> bool:
     """True when every currently rights-approved archive section is published."""
     entries = map_data.get("entries", {})
@@ -676,6 +746,7 @@ def main() -> int:
     action.add_argument("--preview", action="store_true", help="Проверить состав архива без публикации")
     action.add_argument("--check-access", action="store_true", help="Проверить права бота в архивном канале")
     action.add_argument("--publish", action="store_true", help="Опубликовать разрешённые полные тексты")
+    action.add_argument("--reformat", action="store_true", help="Переформатировать уже опубликованный архив без повторной публикации")
     args = parser.parse_args()
     if args.preview:
         return preview(args.scope)
@@ -683,6 +754,8 @@ def main() -> int:
         return check_access()
     if args.publish:
         return publish_scope(args.scope)
+    if args.reformat:
+        return reformat_scope(args.scope)
     return 0
 
 
