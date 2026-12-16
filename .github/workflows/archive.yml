@@ -1,11 +1,6 @@
 name: Full-text scripture archive
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/archive.yml
   workflow_dispatch:
     inputs:
       scope:
@@ -58,9 +53,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ARCHIVE_CHANNEL_ID: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_ID }}
           TELEGRAM_ARCHIVE_CHANNEL_USERNAME: ${{ vars.TELEGRAM_ARCHIVE_CHANNEL_USERNAME }}
-          ARCHIVE_SCOPE: ${{ inputs.scope || 'all' }}
-          ARCHIVE_ACTION: ${{ inputs.action || 'reformat' }}
-        if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Reformat archive: apply typography'
+          ARCHIVE_SCOPE: ${{ inputs.scope }}
+          ARCHIVE_ACTION: ${{ inputs.action }}
         run: |
           python -m unittest -v
           if [ "$ARCHIVE_ACTION" = "validate_access" ]; then
@@ -74,7 +68,7 @@ jobs:
           fi
 
       - name: Save archive message map
-        if: always() && (inputs.action == 'publish' || inputs.action == 'reformat' || (github.event_name == 'push' && github.event.head_commit.message == 'Reformat archive: apply typography'))
+        if: always() && (inputs.action == 'publish' || inputs.action == 'reformat')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
