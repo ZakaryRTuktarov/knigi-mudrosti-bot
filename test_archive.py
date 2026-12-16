@@ -18,6 +18,24 @@ class ArchivePublisherTests(unittest.TestCase):
                 self.assertEqual(len(items), count)
                 self.assertTrue(all(item["body"].strip() for item in items))
 
+    def test_quran_verses_are_separated_for_readability(self):
+        item = archive.build_book_items("quran")[0]
+        self.assertIn("\\n\\n1(2).", item["body"])
+        self.assertIn("\\n\\n2(3).", item["body"])
+
+    def test_bible_verses_are_separated_for_readability(self):
+        item = next(
+            item for item in archive.build_book_items("bible")
+            if item["key"] == "bible:01-genesis.dat:1"
+        )
+        self.assertIn("\\n\\n2. ", item["body"])
+        self.assertIn("\\n\\n3. ", item["body"])
+
+    def test_archive_messages_have_consistent_project_heading(self):
+        item = archive.build_book_items("dhammapada")[0]
+        message = archive.render_messages(item)[0]
+        self.assertTrue(message.startswith("КНИГИ МУДРОСТИ\\n\\nДХАММАПАДА"))
+
     def test_bhagavad_gita_archive_preserves_numbering_and_marks_source_gaps(self):
         items = archive.build_book_items("bhagavad_gita")
         verse_counts = {
