@@ -320,7 +320,7 @@ def build_bible_items() -> list[dict]:
                 f"bible:{path.name}:{chapter}",
                 "bible",
                 f"{title}. Глава {chapter}",
-                "\n".join(verses),
+                "\n\n".join(verses),
             ))
     if len(items) != 1189:
         raise RuntimeError(f"Библия: найдено глав {len(items)}, ожидалось 1189")
@@ -518,7 +518,7 @@ def render_messages(item: dict) -> list[str]:
     chunks = split_body(item["body"])
     messages = []
     for number, chunk in enumerate(chunks, start=1):
-        header = f"{BOOK_LABELS[item['book_id']]}\n\n{item['title']}"
+        header = f"КНИГИ МУДРОСТИ\n\n{BOOK_LABELS[item['book_id']]}\n{item['title']}"
         if len(chunks) > 1:
             header += f"\nЧасть {number} из {len(chunks)}"
         message = f"{header}\n\n{chunk}"
