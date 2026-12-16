@@ -347,25 +347,46 @@ def preview_daily(day: date | None = None) -> int:
 
 
 def publish_due(now: datetime | None = None) -> int:
-    """Publish one due slot; do not backfill stale slots after an outage."""
+    """Skip every stale slot at once, then publish the latest slot still within its grace period."""
     local_now = now.astimezone(TZ) if now else datetime.now(TZ)
     state = read_json(
         STATE_PATH,
         {"published_slots": [], "skipped_slots": [], "recent": {}, "telegram_message_ids": []},
     )
-    item = next_due_publication(local_now, state)
-    if item is None:
+    published = set(state.get("published_slots", []))
+    skipped = set(state.get("skipped_slots", []))
+    due = [
+        item for item in build_daily_plan(local_now.date())
+        if item["scheduled_at"] <= local_now
+        and item["slot_key"] not in published
+        and item["slot_key"] not in skipped
+    ]
+    if not due:
         print("Сейчас нет неопубликованного слота.")
         return 0
 
-    # A delayed runner must not publish yesterday's quote out of order.
-    if (local_now - item["scheduled_at"]).total_seconds() > 30 * 60:
-        state.setdefault("skipped_slots", []).append(item["slot_key"])
-        state["skipped_slots"] = state["skipped_slots"][-100:]
+    grace = 30 * 60
+    stale = [
+        item for item in due
+        if (local_now - item["scheduled_at"]).total_seconds() > grace
+    ]
+    if stale:
+        skipped_slots = state.setdefault("skipped_slots", [])
+        skipped_slots.extend(item["slot_key"] for item in stale)
+        state["skipped_slots"] = list(dict.fromkeys(skipped_slots))[-100:]
         save_state(state)
-        print(f"Слот {item['slot_key']} пропущен: опоздание больше 30 минут.")
+        for item in stale:
+            print(f"Слот {item['slot_key']} пропущен: опоздание больше 30 минут.")
+
+    current = [
+        item for item in due
+        if (local_now - item["scheduled_at"]).total_seconds() <= grace
+    ]
+    if not current:
         return 0
 
+    # If a runner wakes up late, discard the backlog and publish only the nearest current slot.
+    item = max(current, key=lambda candidate: candidate["scheduled_at"])
     try:
         return publish(
             item["book_id"],
@@ -374,7 +395,7 @@ def publish_due(now: datetime | None = None) -> int:
         )
     except NoEligiblePassage as exc:
         state.setdefault("skipped_slots", []).append(item["slot_key"])
-        state["skipped_slots"] = state["skipped_slots"][-100:]
+        state["skipped_slots"] = list(dict.fromkeys(state["skipped_slots"]))[-100:]
         save_state(state)
         print(f"Слот {item['slot_key']} пропущен: {exc}")
         return 0
