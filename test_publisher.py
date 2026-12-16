@@ -8,12 +8,12 @@ import publisher
 class PublisherTests(unittest.TestCase):
     def test_six_moscow_slots_are_mapped(self):
         expected = {
-            "0 6 * * *": (6, "quran"),
-            "0 9 * * *": (9, "dhammapada"),
-            "0 12 * * *": (12, "bible"),
-            "0 14 * * *": (14, "bhagavad_gita"),
-            "0 16 * * *": (16, "tao_te_ching"),
-            "0 20 * * *": (20, "torah"),
+            "0 6 * * *": (9, "quran"),
+            "0 8 * * *": (11, "dhammapada"),
+            "0 10 * * *": (13, "bible"),
+            "0 12 * * *": (15, "torah"),
+            "0 15 * * *": (18, "bhagavad_gita"),
+            "0 18 * * *": (21, "tao_te_ching"),
         }
         self.assertEqual(publisher.SCHEDULE_CRONS, expected)
         self.assertNotIn("upanishads", publisher.BOOKS)
@@ -168,9 +168,10 @@ class PublisherTests(unittest.TestCase):
             publisher.validate_passages(data)
 
     def test_schedule_cron_resolves(self):
-        self.assertEqual(publisher.resolve_schedule("0 6 * * *"), (6, "quran"))
+        self.assertEqual(publisher.resolve_schedule("0 6 * * *"), (9, "quran"))
+        self.assertEqual(publisher.resolve_schedule("0 18 * * *"), (21, "tao_te_ching"))
         with self.assertRaises(RuntimeError):
-            publisher.resolve_schedule("0 18 * * *")
+            publisher.resolve_schedule("*/5 5-18 * * *")
 
 
 
