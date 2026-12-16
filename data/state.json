@@ -9,5 +9,8 @@
   },
   "telegram_message_ids": [
     3
+  ],
+  "skipped_slots": [
+    "2026-12-16-09:30-tao_te_ching"
   ]
 }
