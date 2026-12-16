@@ -591,18 +591,26 @@ def publish_item(item: dict, map_data: dict, channel_id: str, username: str) -> 
     print(f"Архив: {item['key']} — {len(messages)} сообщ. — {entry['url']}")
 
 
-def edit_archive_message(channel_id: str, message_id: int, text: str) -> None:
+def edit_telegram_message(method: str, payload: dict) -> bool:
+    """Edit a Telegram message; return False only when the requested state is already present."""
     try:
-        telegram_api("editMessageText", {
-            "chat_id": channel_id,
-            "message_id": message_id,
-            "text": text,
-            "link_preview_options": {"is_disabled": True},
-        })
+        telegram_api(method, payload)
     except RuntimeError as exc:
-        # Telegram returns this when an already well-formatted message is unchanged.
-        if "message is not modified" not in str(exc).lower():
-            raise
+        # Telegram's HTTP 400 response is a successful no-op if text and markup
+        # already match exactly. Do not suppress any other API/network failure.
+        if "message is not modified" in str(exc).lower():
+            return False
+        raise
+    return True
+
+
+def edit_archive_message(channel_id: str, message_id: int, text: str) -> None:
+    edit_telegram_message("editMessageText", {
+        "chat_id": channel_id,
+        "message_id": message_id,
+        "text": text,
+        "link_preview_options": {"is_disabled": True},
+    })
 
 
 def reformat_item(item: dict, map_data: dict, channel_id: str, username: str) -> None:
@@ -707,7 +715,7 @@ def publish_index(map_data: dict, channel_id: str, username: str) -> None:
     keyboard = {"inline_keyboard": buttons}
     message_id = map_data.get("index_message_id")
     if message_id:
-        telegram_api("editMessageText", {
+        edit_telegram_message("editMessageText", {
             "chat_id": channel_id,
             "message_id": message_id,
             "text": text,
