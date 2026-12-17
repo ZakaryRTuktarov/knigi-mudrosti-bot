@@ -8,7 +8,8 @@
     "2026-12-17-12:20-quran",
     "2026-12-17-16:15-dhammapada",
     "2026-12-17-17:50-bible",
-    "2026-12-17-20:50-tao_te_ching"
+    "2026-12-17-20:50-tao_te_ching",
+    "2026-12-17-09:30-torah"
   ],
   "recent": {
     "quran": [
@@ -23,6 +24,9 @@
     ],
     "bible": [
       "bible-draft-17-nehemiah-03"
+    ],
+    "torah": [
+      "torah-wealth-warning"
     ]
   },
   "telegram_message_ids": [
@@ -30,7 +34,8 @@
     7,
     8,
     9,
-    10
+    10,
+    11
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
