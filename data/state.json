@@ -2,7 +2,8 @@
   "published_slots": [
     "manual-2026-12-15T03:43+03:00-quran",
     "2026-12-17-09:00-quran",
-    "manual-2026-12-17T16:23+03:00-tao_te_ching"
+    "manual-2026-12-17T16:23+03:00-tao_te_ching",
+    "manual-2026-12-17T16:24+03:00-dhammapada"
   ],
   "recent": {
     "quran": [
@@ -11,12 +12,16 @@
     ],
     "tao_te_ching": [
       "tao-draft-67-01"
+    ],
+    "dhammapada": [
+      "dhammapada-draft-098"
     ]
   },
   "telegram_message_ids": [
     3,
     7,
-    8
+    8,
+    9
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
