@@ -1,17 +1,22 @@
 {
   "published_slots": [
     "manual-2026-12-15T03:43+03:00-quran",
-    "2026-12-17-09:00-quran"
+    "2026-12-17-09:00-quran",
+    "manual-2026-12-17T16:23+03:00-tao_te_ching"
   ],
   "recent": {
     "quran": [
       "quran-draft-103",
       "quran-draft-136"
+    ],
+    "tao_te_ching": [
+      "tao-draft-67-01"
     ]
   },
   "telegram_message_ids": [
     3,
-    7
+    7,
+    8
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
