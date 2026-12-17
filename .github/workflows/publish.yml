@@ -3,12 +3,7 @@ name: Daily sacred-text publications
 # Six daily publications. GitHub cron is UTC; Moscow is UTC+3.
 on:
   schedule:
-    - cron: "0 6 * * *"   # 09:00 Moscow — Quran
-    - cron: "0 8 * * *"   # 11:00 Moscow — Dhammapada
-    - cron: "0 10 * * *"  # 13:00 Moscow — Bible
-    - cron: "0 12 * * *"  # 15:00 Moscow — Torah
-    - cron: "0 15 * * *"  # 18:00 Moscow — Bhagavad Gita
-    - cron: "0 18 * * *"  # 21:00 Moscow — Tao Te Ching
+    - cron: "*/15 * * * *"  # Проверка случайного расписания каждые 15 минут
   workflow_dispatch:
     inputs:
       book:
@@ -66,7 +61,7 @@ jobs:
           SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
-            python publisher.py --cron "$SCHEDULE_CRON"
+            python publisher.py --daily
           elif [ "$MANUAL_ACTION" = "validate_access" ]; then
             python publisher.py --check-access
           elif [ "$MANUAL_ACTION" = "publish" ]; then
