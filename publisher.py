@@ -213,8 +213,6 @@ def choose_passage(book_id: str, passages: dict, state: dict, theme_id: str | No
 def format_message(book_id: str, passage: dict, theme_id: str | None = None) -> str:
     book = BOOKS[book_id]
     parts = [book["name"]]
-    if theme_id:
-        parts.append(f"Тема дня: {THEME_LABELS[theme_id]}")
     parts.extend([
         passage["reference"],
         passage["text"],
