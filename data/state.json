@@ -17,7 +17,8 @@
     "2026-12-19-10:55-bible",
     "2026-12-19-13:20-bhagavad_gita",
     "2026-12-19-15:35-tao_te_ching",
-    "2026-12-20-11:10-bible"
+    "2026-12-20-11:10-bible",
+    "2026-12-20-13:30-bhagavad_gita"
   ],
   "recent": {
     "quran": [
@@ -44,7 +45,8 @@
       "torah-wealth-warning"
     ],
     "bhagavad_gita": [
-      "gita-draft-02-03"
+      "gita-draft-02-03",
+      "gita-draft-09-10"
     ]
   },
   "telegram_message_ids": [
@@ -61,7 +63,8 @@
     16,
     17,
     18,
-    19
+    19,
+    20
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
