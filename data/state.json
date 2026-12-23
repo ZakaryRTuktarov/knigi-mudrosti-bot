@@ -24,13 +24,15 @@
     "2026-12-21-09:00-tao_te_ching",
     "2026-12-22-08:55-tao_te_ching",
     "2026-12-22-11:55-torah",
-    "2026-12-23-09:15-torah"
+    "2026-12-23-09:15-torah",
+    "2026-12-23-12:45-quran"
   ],
   "recent": {
     "quran": [
       "quran-draft-103",
       "quran-draft-136",
-      "quran-draft-236"
+      "quran-draft-236",
+      "quran-draft-095"
     ],
     "tao_te_ching": [
       "tao-draft-67-01",
@@ -82,7 +84,8 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
