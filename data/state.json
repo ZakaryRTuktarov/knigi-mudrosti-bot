@@ -27,7 +27,8 @@
     "2026-12-23-09:15-torah",
     "2026-12-23-12:45-quran",
     "2026-12-24-11:25-quran",
-    "manual-2026-12-24T20:52+03:00-tao_te_ching"
+    "manual-2026-12-24T20:52+03:00-tao_te_ching",
+    "manual-2026-12-24T20:56+03:00-bible"
   ],
   "recent": {
     "quran": [
@@ -54,7 +55,8 @@
       "bible-draft-17-nehemiah-03",
       "bible-draft-25-ecclesiastes-04",
       "bible-draft-57-james-01",
-      "bible-draft-77-hebrews-04"
+      "bible-draft-77-hebrews-04",
+      "bible-draft-55-john-04"
     ],
     "torah": [
       "torah-wealth-warning",
@@ -91,7 +93,8 @@
     26,
     27,
     28,
-    29
+    29,
+    30
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
