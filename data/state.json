@@ -26,7 +26,8 @@
     "2026-12-22-11:55-torah",
     "2026-12-23-09:15-torah",
     "2026-12-23-12:45-quran",
-    "2026-12-24-11:25-quran"
+    "2026-12-24-11:25-quran",
+    "manual-2026-12-24T20:52+03:00-tao_te_ching"
   ],
   "recent": {
     "quran": [
@@ -41,7 +42,8 @@
       "tao-draft-15-03",
       "tao-draft-03-01",
       "tao-draft-10-02",
-      "tao-draft-12-02"
+      "tao-draft-12-02",
+      "tao-draft-13-03"
     ],
     "dhammapada": [
       "dhammapada-draft-098",
@@ -88,7 +90,8 @@
     25,
     26,
     27,
-    28
+    28,
+    29
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
