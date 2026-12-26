@@ -32,7 +32,8 @@
     "2026-12-24-13:35-dhammapada",
     "manual-2026-12-25T09:07+03:00-quran",
     "2026-12-25-08:15-dhammapada",
-    "2026-12-25-13:10-bible"
+    "2026-12-25-13:10-bible",
+    "2026-12-26-08:30-bible"
   ],
   "recent": {
     "quran": [
@@ -64,7 +65,8 @@
       "bible-draft-57-james-01",
       "bible-draft-77-hebrews-04",
       "bible-draft-55-john-04",
-      "bible-draft-24-proverbs-03"
+      "bible-draft-24-proverbs-03",
+      "bible-draft-57-james-03"
     ],
     "torah": [
       "torah-wealth-warning",
@@ -106,7 +108,8 @@
     31,
     32,
     34,
-    35
+    35,
+    36
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
