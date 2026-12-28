@@ -39,7 +39,8 @@
     "2026-12-27-10:20-bhagavad_gita",
     "2026-12-27-14:30-tao_te_ching",
     "2026-12-27-15:30-torah",
-    "2026-12-28-09:40-tao_te_ching"
+    "2026-12-28-09:40-tao_te_ching",
+    "2026-12-28-11:10-torah"
   ],
   "recent": {
     "quran": [
@@ -79,7 +80,8 @@
       "torah-wealth-warning",
       "torah-wilderness",
       "torah-dust-ashes",
-      "torah-love-neighbor"
+      "torah-love-neighbor",
+      "torah-enemy-animal"
     ],
     "bhagavad_gita": [
       "gita-draft-02-03",
@@ -125,7 +127,8 @@
     39,
     40,
     41,
-    42
+    42,
+    43
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
