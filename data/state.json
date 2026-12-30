@@ -43,7 +43,8 @@
     "2026-12-28-11:10-torah",
     "2026-12-29-09:10-torah",
     "2026-12-29-10:45-quran",
-    "2026-12-30-08:55-quran"
+    "2026-12-30-08:55-quran",
+    "manual-2026-12-30T20:40+03:00-dhammapada"
   ],
   "recent": {
     "quran": [
@@ -69,7 +70,8 @@
       "dhammapada-draft-071",
       "dhammapada-draft-010",
       "dhammapada-draft-089",
-      "dhammapada-draft-036"
+      "dhammapada-draft-036",
+      "dhammapada-draft-063"
     ],
     "bible": [
       "bible-draft-17-nehemiah-03",
@@ -136,7 +138,8 @@
     43,
     44,
     45,
-    46
+    46,
+    47
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
