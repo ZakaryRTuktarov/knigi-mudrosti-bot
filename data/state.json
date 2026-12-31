@@ -47,17 +47,18 @@
     "manual-2026-12-30T20:40+03:00-dhammapada",
     "manual-2026-12-30T21:07+03:00-tao_te_ching",
     "2026-12-30-11:50-dhammapada",
-    "2026-12-31-09:50-dhammapada"
+    "2026-12-31-09:50-dhammapada",
+    "manual-2026-12-31T16:43+03:00-quran"
   ],
   "recent": {
     "quran": [
-      "quran-draft-136",
       "quran-draft-236",
       "quran-draft-095",
       "quran-draft-122",
       "quran-draft-084",
       "quran-draft-016",
-      "quran-draft-010"
+      "quran-draft-010",
+      "quran-draft-091"
     ],
     "tao_te_ching": [
       "tao-draft-10-02",
@@ -146,7 +147,8 @@
     47,
     48,
     49,
-    50
+    50,
+    51
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
