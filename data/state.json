@@ -53,7 +53,8 @@
     "2026-12-31-12:05-bible",
     "2027-01-01-11:10-bible",
     "2027-01-01-12:15-bhagavad_gita",
-    "2027-01-02-08:50-bhagavad_gita"
+    "2027-01-02-08:50-bhagavad_gita",
+    "2027-01-02-11:50-tao_te_ching"
   ],
   "recent": {
     "quran": [
@@ -66,13 +67,13 @@
       "quran-draft-091"
     ],
     "tao_te_ching": [
-      "tao-draft-10-02",
       "tao-draft-12-02",
       "tao-draft-13-03",
       "tao-draft-81-01",
       "tao-draft-08-01",
       "tao-draft-49-01",
-      "tao-draft-56-01"
+      "tao-draft-56-01",
+      "tao-draft-16-02"
     ],
     "dhammapada": [
       "dhammapada-draft-071",
@@ -160,7 +161,8 @@
     54,
     55,
     56,
-    57
+    57,
+    58
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
