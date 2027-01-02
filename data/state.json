@@ -52,7 +52,8 @@
     "manual-2026-12-31T16:44+03:00-bible",
     "2026-12-31-12:05-bible",
     "2027-01-01-11:10-bible",
-    "2027-01-01-12:15-bhagavad_gita"
+    "2027-01-01-12:15-bhagavad_gita",
+    "2027-01-02-08:50-bhagavad_gita"
   ],
   "recent": {
     "quran": [
@@ -105,7 +106,8 @@
       "gita-draft-17-07",
       "gita-draft-02-05",
       "gita-draft-02-18",
-      "gita-draft-10-02"
+      "gita-draft-10-02",
+      "gita-draft-02-04"
     ]
   },
   "telegram_message_ids": [
@@ -157,7 +159,8 @@
     52,
     54,
     55,
-    56
+    56,
+    57
   ],
   "skipped_slots": [
     "2026-12-16-09:30-tao_te_ching",
